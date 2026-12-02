@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Wordmark } from "./components/BrandMark";
 import { IdentityCard } from "./components/IdentityCard";
 import { LeashCard } from "./components/LeashCard";
+import { AnalyticsCard } from "./components/AnalyticsCard";
 import { BeneficiaryList } from "./components/BeneficiaryList";
 import { FeedList } from "./components/FeedList";
 import { BRAND } from "./data/config";
@@ -125,6 +126,7 @@ export default function App() {
         </div>
         <div className="col">
           <LeashCard leash={state.leash} onFreeze={onFreeze} freezing={freezing} />
+          {state.analytics && state.analytics.count > 0 && <AnalyticsCard a={state.analytics} />}
         </div>
       </div>
 

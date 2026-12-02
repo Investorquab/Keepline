@@ -21,6 +21,8 @@ export interface Beneficiary {
   /** Receipt phone for electricity / cable. */
   phone?: string;
   meterType?: "prepaid" | "postpaid";
+  /** Optional per-beneficiary spend cap (USD) over the schedule period, on top of the global leash. */
+  weeklyCapUsd?: number;
   /** Recurring cadence of the autopilot. */
   schedule: Schedule;
   /** ISO time the scheduler should next top this beneficiary up. */

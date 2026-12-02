@@ -54,6 +54,7 @@ export function BeneficiaryList({
                 </div>
                 <div className="feed-meta">
                   <span className="tag-chip">next: {nextLabel(b.nextRunIso)}</span>
+                  {b.weeklyCapUsd != null && <span className="tag-chip">cap ${b.weeklyCapUsd}/{b.schedule.replace("ly", "")}</span>}
                   <button
                     className="btn btn-primary"
                     style={{ marginLeft: "auto", padding: "5px 12px", fontSize: 13 }}

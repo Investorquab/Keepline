@@ -26,6 +26,15 @@ export interface BeneficiaryView {
   schedule: string;
   nextRunIso?: string;
   paused?: boolean;
+  weeklyCapUsd?: number;
+}
+export interface Analytics {
+  totalUsd: string;
+  count: number;
+  thisWeekUsd: string;
+  thisWeekCount: number;
+  perBeneficiary: { id: string; label: string; usd: string; count: number }[];
+  perCategory: { category: string; usd: string; count: number }[];
 }
 export interface DashboardState {
   generatedIso: string;
@@ -42,6 +51,7 @@ export interface DashboardState {
     allowlist: AllowlistEntry[];
   };
   runway?: { avgTopupUsd: string };
+  analytics?: Analytics;
   beneficiaries: BeneficiaryView[];
   feed: FeedItem[];
 }

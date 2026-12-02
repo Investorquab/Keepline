@@ -4,6 +4,7 @@ import { loadReceipts, type Receipt } from "./receipts.js";
 import { currentLeash, DEFAULT_LEASH, type LeashParams } from "./leash-params.js";
 import { loadStore } from "./leash-store.js";
 import { avgTopupUsd } from "./balance.js";
+import { analytics, type Analytics } from "./analytics.js";
 import type { Beneficiary } from "./types.js";
 
 /**
@@ -45,6 +46,7 @@ export interface DashboardState {
     allowlist: AllowlistEntry[];
   };
   runway: { avgTopupUsd: string };
+  analytics: Analytics;
   beneficiaries: (Beneficiary & { amountLabel: string })[];
   feed: FeedItem[];
 }
@@ -97,6 +99,7 @@ export function buildState(p: LeashParams = DEFAULT_LEASH): DashboardState {
       allowlist: allowlist(),
     },
     runway: { avgTopupUsd: avgTopupUsd().toFixed(4) },
+    analytics: analytics(),
     beneficiaries: loadBeneficiaries().map((b) => ({
       ...b,
       amountLabel: b.plan ? b.plan : `₦${b.naira}`,

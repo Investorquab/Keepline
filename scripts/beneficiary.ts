@@ -47,6 +47,7 @@ switch (cmd) {
       token: flag("--token"),
       phone: flag("--phone"),
       meterType: flag("--meter") as Beneficiary["meterType"],
+      weeklyCapUsd: flag("--cap") ? Number(flag("--cap")) : undefined,
       schedule: (schedule && !schedule.startsWith("--") ? schedule : "weekly") as Beneficiary["schedule"],
     };
     addBeneficiary(b);

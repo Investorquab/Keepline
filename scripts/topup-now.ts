@@ -4,6 +4,7 @@ import { buildBill, quote } from "../src/core/abapay.js";
 import { payAbaPayFromSession } from "../src/core/altana.js";
 import { loadSession } from "../src/core/leash-store.js";
 import { canPay } from "../src/core/decision.js";
+import { checkBeneficiaryCap } from "../src/core/caps.js";
 import { currentLeash } from "../src/core/leash-params.js";
 import { recordReceipt, explorerTx } from "../src/core/receipts.js";
 import { notifyOwner } from "../src/core/notify.js";
@@ -33,6 +34,11 @@ console.log(`${b.label}: ₦${q.naira} → $${q.usd.toFixed(4)} ${q.token} (payT
 const gate = canPay(q.usd, currentLeash(), Math.floor(Date.now() / 1000), q.payTo);
 if (!gate.ok) {
   console.error("refused:", gate.reason);
+  process.exit(2);
+}
+const benGate = checkBeneficiaryCap(b, q.usd);
+if (!benGate.ok) {
+  console.error("refused:", benGate.reason);
   process.exit(2);
 }
 if (q.usd > maxUsd) {
