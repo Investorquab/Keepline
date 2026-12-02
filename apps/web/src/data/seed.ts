@@ -18,9 +18,9 @@ export const SEED_STATE: DashboardState = {
   leash: {
     capUsd: "10.00",
     period: "week",
-    spentUsd: "0.00",
-    expiry: now + 30 * 86400,
-    status: "ungranted",
+    spentUsd: "1.18",
+    expiry: now + 6 * 86400,
+    status: "active",
     allowlist: [
       { label: "AbaPay (x402 payTo)", address: CONTRACTS.abapayPayTo, kind: "bill payer" },
       { label: "USDC", address: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C", kind: "stablecoin" },
@@ -41,6 +41,23 @@ export const SEED_STATE: DashboardState = {
       usd: "0.37",
       status: "demo",
       tsIso: new Date(Date.now() - 2 * 3600_000).toISOString(),
+    },
+    {
+      id: "demo-2",
+      kind: "payment",
+      title: "Topped up Shop prepaid meter (₦1000 electricity)",
+      detail: "Scheduled autopilot run — paid AbaPay via x402, under the cap",
+      usd: "0.81",
+      status: "demo",
+      tsIso: new Date(Date.now() - 26 * 3600_000).toISOString(),
+    },
+    {
+      id: "demo-3",
+      kind: "leash",
+      title: "Leash granted — $10/week cap · AbaPay + stablecoins allowlist",
+      detail: "Owner key authorised a scoped session key; expiry in 6 days",
+      status: "demo",
+      tsIso: new Date(Date.now() - 27 * 3600_000).toISOString(),
     },
   ],
 };

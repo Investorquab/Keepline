@@ -1,0 +1,8 @@
+{
+  "name": "Keepline",
+  "description": "Keeps the people you support topped up automatically — airtime, data, electricity, cable — via AbaPay (x402 on Celo), from a revocable Altana session-key wallet.",
+  "url": "https://github.com/Investorquab/keepline",
+  "capabilities": ["top-up", "airtime", "data", "electricity", "cable", "x402", "scheduled"],
+  "chain": "celo",
+  "chainId": 42220
+}
