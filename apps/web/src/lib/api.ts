@@ -49,10 +49,15 @@ async function act(path: string): Promise<ActionResult> {
     return {
       ok: false,
       error:
-        "Agent not connected. Start it where your owner key lives:  OWNER_PRIVATE_KEY=0x… npm run serve  — then open this dashboard with ?agent=http://localhost:8787",
+        "Agent not connected. Start it where your owner key lives:  OWNER_PRIVATE_KEY=0x… KEEPLINE_API_TOKEN=… npm run serve  — then open this dashboard with ?agent=http://localhost:8787&token=…",
     };
+  const token = new URLSearchParams(location.search).get("token") ?? "";
   try {
-    const r = await fetch(`${base}${path}`, { method: "POST", signal: AbortSignal.timeout(180_000) });
+    const r = await fetch(`${base}${path}`, {
+      method: "POST",
+      headers: token ? { "x-keepline-token": token } : {},
+      signal: AbortSignal.timeout(180_000),
+    });
     return await r.json();
   } catch (e: any) {
     return { ok: false, error: String(e?.message ?? e) };

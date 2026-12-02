@@ -3,21 +3,23 @@ import { createServer } from "node:http";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { buildState } from "../src/core/state.js";
+import { corsFor, authorizeAction } from "../src/core/api-guard.js";
 
 /**
  * The agent API behind the dashboard. The dashboard's "Top up now" and "Freeze
  * everyone" buttons POST here; each runs the SAME gated CLI action, so the money
  * gate, the hard cap and the on-chain leash all still apply. Run it where the
  * owner key lives.
- *   OWNER_PRIVATE_KEY=0x… npm run serve        # http://localhost:8787
+ *   OWNER_PRIVATE_KEY=0x… KEEPLINE_API_TOKEN=$(openssl rand -hex 16) npm run serve
+ * then open the dashboard with  ?agent=http://localhost:8787&token=<that token>
+ *
+ * Hardened (audit F-1): binds 127.0.0.1 only; money actions (POST) require the
+ * shared token; CORS is reflected only to localhost origins.
  */
 const run = promisify(execFile);
 const PORT = Number(process.env.PORT ?? 8787);
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+const HOST = "127.0.0.1";
+const TOKEN = process.env.KEEPLINE_API_TOKEN ?? "";
 
 async function cli(args: string[]) {
   const { stdout } = await run("npx", ["tsx", ...args], { timeout: 180_000, env: process.env });
@@ -25,15 +27,20 @@ async function cli(args: string[]) {
 }
 
 createServer(async (req, res) => {
+  const cors = corsFor(req.headers.origin);
   const send = (code: number, body: unknown) =>
     res.writeHead(code, { "Content-Type": "application/json", ...cors }).end(JSON.stringify(body));
   if (req.method === "OPTIONS") return res.writeHead(204, cors).end();
 
   try {
-    const url = new URL(req.url ?? "/", `http://localhost:${PORT}`);
+    const url = new URL(req.url ?? "/", `http://${HOST}:${PORT}`);
     if (req.method === "GET" && url.pathname === "/state") return send(200, buildState());
 
     if (req.method === "POST") {
+      // Money actions require the shared token (secure by default: no token set ⇒ refuse).
+      const auth = authorizeAction(TOKEN, req.headers["x-keepline-token"] as string | undefined);
+      if (!auth.ok) return send(auth.code, { ok: false, error: auth.error });
+
       const topup = url.pathname.match(/^\/topup\/([a-z0-9-]+)$/);
       if (topup) return send(200, { ok: true, out: await cli(["scripts/topup-now.ts", topup[1]]) });
       if (url.pathname === "/freeze") return send(200, { ok: true, out: await cli(["scripts/revoke-leash.ts"]) });
@@ -42,4 +49,6 @@ createServer(async (req, res) => {
   } catch (e: any) {
     send(500, { ok: false, error: String(e.stderr ?? e.message).slice(0, 800) });
   }
-}).listen(PORT, () => console.log(`Keepline agent API on http://localhost:${PORT}`));
+}).listen(PORT, HOST, () =>
+  console.log(`Keepline agent API on http://${HOST}:${PORT}  (token ${TOKEN ? "required" : "NOT SET — POST disabled"})`),
+);

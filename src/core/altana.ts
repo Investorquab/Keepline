@@ -57,12 +57,13 @@ export interface GrantLeashInput {
  */
 export async function grantLeash(
   input: GrantLeashInput,
-): Promise<{ wallet: Wallet; session: Session; sessionKey: `0x${string}` }> {
+): Promise<{ wallet: Wallet; session: Session; sessionKey: `0x${string}`; expirySec: number }> {
   const client = leashClient();
   const signer = signerFromPrivateKey(input.adminPrivateKey);
   const wallet = input.wallet ?? (await client.createWallet({ signer }));
   const cap = token(input.capToken);
   const sessionKey = generatePrivateKey();
+  const expirySec = Math.floor(Date.now() / 1000) + input.ttlSec;
   const { toBaseUnits } = await import("./amounts.js");
   const session = await client.grantSession({
     wallet,
@@ -78,13 +79,13 @@ export async function grantLeash(
         },
       ],
     },
-    expiry: Math.floor(Date.now() / 1000) + input.ttlSec,
+    expiry: expirySec,
   } as Parameters<typeof client.grantSession>[0]);
 
   // Authorize the stablecoin as the EIP-3009 signature checker for this session.
   await approveSignatureChecker(wallet, signer, { session, checker: cap.address }, { network: CELO });
 
-  return { wallet, session, sessionKey };
+  return { wallet, session, sessionKey, expirySec };
 }
 
 /**

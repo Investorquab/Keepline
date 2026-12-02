@@ -17,13 +17,25 @@ import {
  * but still keep it only where the agent runs. The OWNER key never touches disk;
  * it comes from OWNER_PRIVATE_KEY in the environment.
  */
-const FILE = process.env.KEEPLINE_WALLET ?? "wallet.json";
+/** Resolved at call time so env overrides (and tests) take effect without re-importing. */
+function file(): string {
+  return process.env.KEEPLINE_WALLET ?? "wallet.json";
+}
+
+export interface LeashMeta {
+  capToken: string;
+  capAmount: string;
+  period: "day" | "week" | "month";
+  /** The real on-chain session expiry (unix seconds) recorded at grant time. */
+  expirySec: number;
+}
 
 interface Stored {
   address: `0x${string}`;
   wallet: Wallet;
   session?: ReturnType<typeof serializeSession>;
   sessionKey?: `0x${string}`;
+  leash?: LeashMeta;
 }
 
 export function ownerKey(): `0x${string}` {
@@ -34,12 +46,12 @@ export function ownerKey(): `0x${string}` {
 }
 
 export function loadStore(): Stored | null {
-  if (!existsSync(FILE)) return null;
-  return JSON.parse(readFileSync(FILE, "utf8")) as Stored;
+  if (!existsSync(file())) return null;
+  return JSON.parse(readFileSync(file(), "utf8")) as Stored;
 }
 
 export function saveStore(s: Stored): void {
-  writeFileSync(FILE, JSON.stringify(s, null, 2));
+  writeFileSync(file(), JSON.stringify(s, null, 2));
 }
 
 export function saveWallet(address: `0x${string}`, wallet: Wallet): void {
@@ -47,10 +59,15 @@ export function saveWallet(address: `0x${string}`, wallet: Wallet): void {
   saveStore({ ...(prev ?? {}), address, wallet });
 }
 
-export function saveSession(session: Session, sessionKey: `0x${string}`): void {
+export function saveSession(session: Session, sessionKey: `0x${string}`, leash: LeashMeta): void {
   const s = loadStore();
   if (!s) throw new Error("no wallet saved yet — run: npm run wallet:create");
-  saveStore({ ...s, session: serializeSession(session), sessionKey });
+  saveStore({ ...s, session: serializeSession(session), sessionKey, leash });
+}
+
+/** The leash metadata recorded at grant time (real expiry/cap/period), if any. */
+export function loadLeashMeta(): LeashMeta | null {
+  return loadStore()?.leash ?? null;
 }
 
 /** Rebuild the leashed session from disk (needs the stored session key). */

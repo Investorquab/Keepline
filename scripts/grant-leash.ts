@@ -18,7 +18,7 @@ const p = {
 };
 const stored = loadStore();
 
-const { wallet, session, sessionKey } = await grantLeash({
+const { wallet, session, sessionKey, expirySec } = await grantLeash({
   adminPrivateKey: ownerKey(),
   wallet: stored?.wallet,
   allowlist: defaultAllowlist(),
@@ -27,7 +27,7 @@ const { wallet, session, sessionKey } = await grantLeash({
   period: p.period,
   ttlSec: p.ttlDays * 86400,
 });
-saveSession(session, sessionKey);
+saveSession(session, sessionKey, { capToken: p.capToken, capAmount: p.capAmount, period: p.period, expirySec });
 console.log(`Leash granted on ${wallet.address}:`);
 console.log(`  cap     $${p.capAmount} ${p.capToken} per ${p.period}`);
 console.log(`  allow   ${defaultAllowlist().join(", ")}`);
