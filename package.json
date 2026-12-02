@@ -20,6 +20,7 @@
     "serve": "tsx scripts/serve.ts",
     "bot": "tsx scripts/telegram-bot.ts",
     "stats": "tsx scripts/stats.ts",
+    "sponsor-link": "tsx scripts/sponsor-link.ts",
     "doctor": "tsx scripts/doctor.ts"
   },
   "dependencies": {

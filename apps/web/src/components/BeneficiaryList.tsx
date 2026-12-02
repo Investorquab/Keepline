@@ -21,11 +21,13 @@ function nextLabel(iso?: string): string {
 export function BeneficiaryList({
   beneficiaries,
   onTopup,
+  onSponsor,
   busyId,
   canAct,
 }: {
   beneficiaries: BeneficiaryView[];
   onTopup: (id: string) => void;
+  onSponsor: (id: string) => void;
   busyId: string | null;
   canAct: boolean;
 }) {
@@ -56,8 +58,16 @@ export function BeneficiaryList({
                   <span className="tag-chip">next: {nextLabel(b.nextRunIso)}</span>
                   {b.weeklyCapUsd != null && <span className="tag-chip">cap ${b.weeklyCapUsd}/{b.schedule.replace("ly", "")}</span>}
                   <button
-                    className="btn btn-primary"
+                    className="btn btn-outline"
                     style={{ marginLeft: "auto", padding: "5px 12px", fontSize: 13 }}
+                    onClick={() => onSponsor(b.id)}
+                    title="Share a link so others can fund this person's top-ups"
+                  >
+                    💚 Sponsor
+                  </button>
+                  <button
+                    className="btn btn-primary"
+                    style={{ padding: "5px 12px", fontSize: 13 }}
                     onClick={() => onTopup(b.id)}
                     disabled={!canAct || busyId === b.id || b.paused}
                     title={canAct ? undefined : "Connect the agent to top up live"}

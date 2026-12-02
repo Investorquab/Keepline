@@ -22,7 +22,7 @@ Built for **Agents Open for Business** (Celo × Loops House), **Track 4 — Alta
 | Identity | ERC-8004 carried on the agent wallet |
 | Attribution | ERC-8021 tag `celo_f5886810da35` on every tx Keepline broadcasts |
 | Cost | ~7¢–$1 per top-up (₦100 MTN airtime = $0.0743, verified live) |
-| Tests | 15 unit + security regression tests pass; 1 opt-in live quote. See [audit.md](audit.md) |
+| Tests | 23 unit + security regression tests pass; 1 opt-in live quote. See [audit.md](audit.md) |
 | Price verified | `POST agents.abapays.com/api/pay/x402` → 402, USDC on Celo, 2026-12-02 |
 
 ## Contents
@@ -39,7 +39,11 @@ In Nigeria and much of the world, people constantly top up *other* people: a par
 | **Pay via AbaPay (x402)** | The agent prices the bill, runs the money gate, and pays from the leashed session key. Returns a Celo tx + AbaPay status. |
 | **The leash** | One command grants a session scoped to a USDC spend cap, an allowlist (AbaPay's payTo + the stablecoins) and an expiry — enforced on-chain. |
 | **Freeze everyone** | One `revokeSession` transaction ends the agent's authority everywhere. |
-| **Dashboard** | Live leash, beneficiaries, a receipt feed with Celoscan links, "Top up now" and "Freeze everyone". |
+| **Telegram control + alerts** | Control the agent from your phone — `/status`, `/topup`, `/freeze` — and get a receipt pushed after every top-up. Owner-chat only. |
+| **Sponsor a line** | A shareable link + QR per beneficiary so family and friends can chip in USDC toward someone's top-ups. |
+| **Balance + runway** | The agent reads its own stablecoin balance, shows how many top-ups remain, and auto-pauses before it runs dry. |
+| **Per-beneficiary caps + analytics** | Each person can have their own spend cap on top of the global leash; a "Delivered" view totals spend per person and category. |
+| **Dashboard** | Live leash, beneficiaries, a receipt feed with Celoscan links, "Top up now", "Sponsor" and "Freeze everyone". |
 
 ## How it works
 ```mermaid
@@ -65,14 +69,23 @@ sequenceDiagram
 npm run wallet:create                 # create the Altana smart wallet (the XP-earning address)
 npm run register:8004                 # ERC-8004 identity on the wallet
 npm run grant:leash -- 10 week 30     # $10/week cap, 30-day expiry; approves the USDC x402 checker
-npm run beneficiary -- add mum AIRTIME mtn 0803xxxxxxx 500 weekly --label "Mum's MTN"
+npm run beneficiary -- add mum AIRTIME mtn 0803xxxxxxx 500 weekly --label "Mum's MTN" --cap 3
 npm run beneficiary -- list
 npm run topup -- mum                  # price → money gate → pay AbaPay from the leash
 npm run run:scheduler                 # pay everyone whose turn is due (add --loop to keep running)
 npm run revoke:leash                  # Freeze everyone (one tx)
 npm run quote -- AIRTIME mtn 0803xxxxxxx 100   # read-only price, no key, no funds
+npm run doctor                        # wallet, balances, runway, leash
+npm run stats                         # total delivered, per person, per category
+npm run sponsor-link -- mum <dashboardUrl>     # shareable sponsor link + agent wallet
 npm run serve                         # the agent API behind the dashboard (needs KEEPLINE_API_TOKEN)
+npm run bot                           # Telegram control + alerts (needs TELEGRAM_* in .env)
 ```
+
+### Sponsor a line
+Anyone can help keep a beneficiary topped up by sending USDC on Celo to the agent wallet. The dashboard's **Sponsor** button (and `?sponsor=<id>` link) shows a QR and an EIP-681 payment request:
+
+![Sponsor a beneficiary](docs/screenshots/sponsor.png)
 
 ## Architecture
 ```mermaid
@@ -89,8 +102,8 @@ flowchart LR
     web[dashboard] -->|state.json / live| serve
     web -->|read-only| celo
 ```
-- **`src/core`** — `config`, `altana` (leash: create/grant/pay/revoke/verify), `abapay` (bill + quote), `beneficiaries` (store + schedule), `decision` (money gate), `leash-params`, `leash-store` (session persistence), `state` (dashboard state), `tag` (ERC-8021), `receipts`, `api-guard`.
-- **`scripts`** — the owner/agent commands above.
+- **`src/core`** — `config`, `altana` (leash: create/grant/pay/revoke/verify), `abapay` (bill + quote), `beneficiaries` (store + schedule), `decision` + `caps` (money gate + per-beneficiary caps), `balance` (runway), `analytics`, `notify`/`telegram` (alerts + bot), `leash-params`, `leash-store`, `state`, `tag` (ERC-8021), `receipts`, `api-guard`.
+- **`scripts`** — the owner/agent commands above (wallet, leash, top-up, scheduler, bot, serve, stats, doctor, sponsor-link).
 - **`apps/web`** — the static React dashboard (reads real state or the live agent).
 
 ## Security and privacy

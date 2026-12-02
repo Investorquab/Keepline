@@ -5,6 +5,8 @@ import { LeashCard } from "./components/LeashCard";
 import { AnalyticsCard } from "./components/AnalyticsCard";
 import { BeneficiaryList } from "./components/BeneficiaryList";
 import { FeedList } from "./components/FeedList";
+import { SponsorModal } from "./components/SponsorModal";
+import { sponsorTarget } from "./lib/sponsor";
 import { BRAND } from "./data/config";
 import { readBlock } from "./lib/chain";
 import { loadState, topup, freeze, type Loaded } from "./lib/api";
@@ -16,6 +18,7 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [freezing, setFreezing] = useState(false);
+  const [sponsorId, setSponsorId] = useState<string | null>(sponsorTarget());
 
   async function refresh() {
     setLoaded(await loadState());
@@ -60,6 +63,26 @@ export default function App() {
   const cap = Number(state.leash.capUsd);
   const remaining = Math.max(0, cap - Number(state.leash.spentUsd));
   const paid = state.feed.filter((e) => e.kind === "payment" && e.status === "confirmed");
+  const sponsorBen = sponsorId ? state.beneficiaries.find((b) => b.id === sponsorId) : undefined;
+  const focusedSponsor = sponsorTarget() != null && sponsorBen;
+
+  // Shareable focused sponsor page (?sponsor=mum): a clean page anyone can open.
+  if (focusedSponsor && sponsorBen) {
+    return (
+      <div className="wrap">
+        <header className="topbar">
+          <Wordmark />
+          <a className="ghost-btn" href={location.pathname}>
+            ← dashboard
+          </a>
+        </header>
+        <SponsorModal beneficiary={sponsorBen} agentWallet={state.agentWallet} onClose={() => {}} focused />
+        <footer className="foot">
+          <div>Keepline · keeping the people you support topped up · Celo mainnet</div>
+        </footer>
+      </div>
+    );
+  }
 
   return (
     <div className="wrap">
@@ -122,7 +145,7 @@ export default function App() {
       <div className="grid">
         <div className="col">
           <IdentityCard state={state} />
-          <BeneficiaryList beneficiaries={state.beneficiaries} onTopup={onTopup} busyId={busyId} canAct={canAct} />
+          <BeneficiaryList beneficiaries={state.beneficiaries} onTopup={onTopup} onSponsor={setSponsorId} busyId={busyId} canAct={canAct} />
         </div>
         <div className="col">
           <LeashCard leash={state.leash} onFreeze={onFreeze} freezing={freezing} />
@@ -144,6 +167,9 @@ export default function App() {
         <div>Built for Agents Open for Business (Celo × Loops House) · Track 4 — Altana Agent Wallets</div>
       </footer>
 
+      {sponsorBen && !focusedSponsor && (
+        <SponsorModal beneficiary={sponsorBen} agentWallet={state.agentWallet} onClose={() => setSponsorId(null)} />
+      )}
       {toast && <div className="toast">{toast}</div>}
     </div>
   );

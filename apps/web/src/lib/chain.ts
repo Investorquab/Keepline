@@ -67,3 +67,27 @@ export async function readBlock(): Promise<bigint | null> {
     return null;
   }
 }
+
+const TRANSFER_EVENT = parseAbi([
+  "event Transfer(address indexed from, address indexed to, uint256 value)",
+]);
+
+/** Best-effort: USDC received by the agent wallet recently (sponsor contributions). */
+export async function readIncomingUsd(wallet?: string, lookback = 20000n): Promise<number | null> {
+  if (!wallet || !/^0x[a-fA-F0-9]{40}$/.test(wallet)) return null;
+  try {
+    const client = publicClient();
+    const head = await client.getBlockNumber();
+    const logs = await client.getLogs({
+      address: TOKENS.USDC,
+      event: TRANSFER_EVENT[0],
+      args: { to: wallet as `0x${string}` },
+      fromBlock: head > lookback ? head - lookback : 0n,
+      toBlock: head,
+    });
+    const total = logs.reduce((s, l) => s + Number(formatUnits((l.args as { value: bigint }).value, 6)), 0);
+    return total;
+  } catch {
+    return null;
+  }
+}
