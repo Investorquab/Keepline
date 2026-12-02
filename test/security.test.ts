@@ -21,10 +21,16 @@ describe("F-1: agent API access control", () => {
   it("allows the correct token", () => {
     expect(authorizeAction("secret", "secret")).toEqual({ ok: true });
   });
-  it("CORS is granted only to localhost origins", () => {
+  it("CORS is granted to localhost origins", () => {
     expect(corsFor("http://localhost:5173")["Access-Control-Allow-Origin"]).toBe("http://localhost:5173");
     expect(corsFor("http://127.0.0.1:4599")["Access-Control-Allow-Origin"]).toBe("http://127.0.0.1:4599");
     expect(corsFor("https://evil.example.com")["Access-Control-Allow-Origin"]).toBeUndefined();
+  });
+  it("CORS is granted to a configured hosted origin, trailing slash ignored", () => {
+    const allowed = ["https://keepline.vercel.app"];
+    expect(corsFor("https://keepline.vercel.app", allowed)["Access-Control-Allow-Origin"]).toBe("https://keepline.vercel.app");
+    expect(corsFor("https://keepline.vercel.app/", allowed)["Access-Control-Allow-Origin"]).toBe("https://keepline.vercel.app/");
+    expect(corsFor("https://someone-else.vercel.app", allowed)["Access-Control-Allow-Origin"]).toBeUndefined();
   });
 });
 

@@ -30,7 +30,8 @@ async function cli(args: string[]) {
 export function buildServer() {
   return createServer(async (req, res) => {
     const token = process.env.KEEPLINE_API_TOKEN ?? "";
-    const cors = corsFor(req.headers.origin);
+    const allowedOrigins = (process.env.KEEPLINE_ALLOWED_ORIGIN ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    const cors = corsFor(req.headers.origin, allowedOrigins);
     const send = (code: number, body: unknown) =>
       res.writeHead(code, { "Content-Type": "application/json", ...cors }).end(JSON.stringify(body));
     if (req.method === "OPTIONS") return res.writeHead(204, cors).end();

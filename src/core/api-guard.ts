@@ -4,10 +4,16 @@
  * localhost origins.
  */
 
-/** CORS headers for a request origin — empty (no CORS) for any non-localhost origin. */
-export function corsFor(origin: string | undefined): Record<string, string> {
-  const ok = !origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-  return ok
+/**
+ * CORS headers for a request origin. Localhost is always allowed (local demo);
+ * a hosted dashboard origin (e.g. the Vercel URL) is allowed when passed in
+ * `allowed` — set KEEPLINE_ALLOWED_ORIGIN on the agent to your dashboard URL.
+ * Any other origin gets no CORS headers.
+ */
+export function corsFor(origin: string | undefined, allowed: string[] = []): Record<string, string> {
+  const isLocal = !origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  const isAllowed = !!origin && allowed.map((a) => a.replace(/\/$/, "")).includes(origin.replace(/\/$/, ""));
+  return isLocal || isAllowed
     ? {
         "Access-Control-Allow-Origin": origin ?? "*",
         "Access-Control-Allow-Methods": "GET,POST,OPTIONS",

@@ -132,6 +132,13 @@ npm test
 ```
 To run the paying agent, set `OWNER_PRIVATE_KEY` in `.env` (see `.env.example`) and fund the Altana wallet with a few dollars of USDC on Celo, then use the [commands](#commands) above. The owner key stays on your machine.
 
+## Deploy
+Keepline is a **static dashboard** + a **backend agent**, hosted separately:
+- **Dashboard** → Vercel (or any static host). The repo's `vercel.json` builds `apps/web`; a connected Vercel project deploys on every push. No secrets.
+- **Agent** → your own VPS (never Vercel — it holds the owner key). It runs the scheduler (the unattended autopilot), the `serve` API behind the dashboard buttons, and the optional Telegram bot.
+
+Full operator guide — services, HTTPS reverse proxy, restore, key-leak response: **[deploy/README.md](deploy/README.md)**.
+
 ## Limitations
 - The live signed x402 payment from the leashed session is an owner-run step (needs funds); the read-only price path and all logic are verified here.
 - AbaPay settles x402 payments via its facilitator, so those settlement transactions are broadcast by the facilitator, not by us — the ERC-8021 tag can only be appended to transactions Keepline broadcasts itself (wallet create, session grant/revoke, ERC-8004 register).
