@@ -13,3 +13,6 @@ receipts.json
 wallet.json
 self-agent.json
 self-agent-key.json
+
+# generated dashboard state (runtime)
+apps/web/public/state.json

@@ -16,7 +16,8 @@
     "beneficiary": "tsx scripts/beneficiary.ts",
     "topup": "tsx scripts/topup-now.ts",
     "run:scheduler": "tsx scripts/run-scheduler.ts",
-    "doctor": "tsx scripts/doctor.ts"
+    "export:state": "tsx scripts/export-state.ts",
+    "serve": "tsx scripts/serve.ts"
   },
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",
