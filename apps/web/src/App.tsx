@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { Landing } from "./components/Landing";
 import Dashboard from "./Dashboard";
+import SelfServeApp from "./SelfServeApp";
 import { SponsorFocused } from "./components/SponsorFocused";
 import { sponsorTarget } from "./lib/sponsor";
 
-type Route = "landing" | "app" | "sponsor";
+type Route = "landing" | "app" | "demo" | "sponsor";
 
 function currentRoute(): Route {
   if (sponsorTarget()) return "sponsor";
   const h = location.hash.replace(/^#\/?/, "");
+  if (h === "demo") return "demo";
   if (h === "app" || location.pathname.replace(/\/$/, "").endsWith("/app")) return "app";
   return "landing";
 }
@@ -26,6 +28,7 @@ export default function App() {
   }, []);
 
   if (route === "sponsor") return <SponsorFocused />;
-  if (route === "app") return <Dashboard />;
+  if (route === "app") return <SelfServeApp />;
+  if (route === "demo") return <Dashboard />;
   return <Landing />;
 }
