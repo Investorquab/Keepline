@@ -8,8 +8,11 @@ Built for **Agents Open for Business** (Celo × Loops House), **Track 4 — Alta
 
 > Live dashboard: _to be added after first deploy._
 
-![Keepline dashboard](docs/screenshots/dashboard.png)
-*The dashboard: the live Altana leash (cap · allowlist · expiry), the people you keep topped up with "Top up now", the receipt feed with Celoscan links, and the "Freeze everyone" kill switch. Shown with demo data; real receipts appear after the first mainnet run.*
+![Keepline landing page](docs/screenshots/landing.png)
+*The landing page. The app itself (a clean control panel) opens at `#app`:*
+
+![Keepline app](docs/screenshots/app.png)
+*The app: the live Altana leash (cap · allowlist · expiry), the people you keep topped up with "Top up now" / "Sponsor", spend analytics, the receipt feed with Celoscan links, and the "Freeze everyone" kill switch. Shown with demo data; real receipts appear after the first mainnet run.*
 
 ## Facts
 | | |
