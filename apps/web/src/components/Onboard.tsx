@@ -46,7 +46,7 @@ export function Onboard({ onReady }: { onReady: () => void }) {
           <h1>Your own wallet, on a leash you control.</h1>
           <p>
             Keepline creates a <strong>non-custodial wallet</strong> right here in your browser, secured by your
-            device passkey. Nobody — not even us — can touch it. You fund it, set your own rules, and an agent pays
+            device passkey. Nobody - not even us - can touch it. You fund it, set your own rules, and an agent pays
             your recurring bills within limits you can revoke in one tap.
           </p>
           <div className="onboard-steps">
@@ -61,14 +61,14 @@ export function Onboard({ onReady }: { onReady: () => void }) {
             {busy === "create" ? <span className="spinner" /> : "🔐 Create my Keepline wallet"}
           </button>
           <button className="btn btn-outline" style={{ width: "100%", marginTop: 10 }} onClick={doUnlock} disabled={!!busy}>
-            {busy === "unlock" ? <span className="spinner" /> : hasSaved ? "Unlock my wallet" : "I already have one — unlock it"}
+            {busy === "unlock" ? <span className="spinner" /> : hasSaved ? "Unlock my wallet" : "I already have one - unlock it"}
           </button>
           <p className="onboard-fine">
             Uses a passkey (Face ID / fingerprint / device PIN). No seed phrase to lose. Needs a secure (https)
             page and a passkey-capable device.
             <br />
             <strong>Another device?</strong> If your passkey is synced (iCloud Keychain / Google Password Manager),
-            open this page there and tap <em>unlock</em> — it finds the same wallet. A device-only passkey stays on
+            open this page there and tap <em>unlock</em> - it finds the same wallet. A device-only passkey stays on
             the device that made it.
           </p>
         </div>
@@ -81,7 +81,7 @@ export function Onboard({ onReady }: { onReady: () => void }) {
 function Foot() {
   return (
     <footer className="foot">
-      <div>Keepline · non-custodial · Celo mainnet · Track 4 — Altana Agent Wallets</div>
+      <div>Keepline · non-custodial · Celo</div>
     </footer>
   );
 }
@@ -89,7 +89,7 @@ function Foot() {
 function friendly(e: any): string {
   const m = String(e?.message ?? e);
   if (/no keys registered|KeyStore|not registered/i.test(m))
-    return "That wallet isn't activated on-chain yet — a wallet registers on its first action (granting your leash). Finish setup (fund + grant) on the device you created it on, then it unlocks anywhere. Or create a fresh one.";
+    return "That wallet isn't activated on-chain yet - a wallet registers on its first action (granting your leash). Finish setup (fund + grant) on the device you created it on, then it unlocks anywhere. Or create a fresh one.";
   if (/NotAllowed|aborted|cancel/i.test(m)) return "Passkey prompt was dismissed. Try again and approve it.";
   if (/not supported|unsupported|SecurityError|origin/i.test(m)) return "This browser/device can't create a passkey here. Try a passkey-capable browser on https.";
   return m.slice(0, 180);

@@ -4,7 +4,7 @@ Keepline has two halves:
 
 | Part | What it is | Where it runs |
 | --- | --- | --- |
-| **Dashboard** (`apps/web`) | Static React site — landing page + app. No secrets. | Vercel (or any static host) |
+| **Dashboard** (`apps/web`) | Static React site - landing page + app. No secrets. | Vercel (or any static host) |
 | **Agent** (`scripts/`) | The backend: the scheduler (unattended top-ups), the `serve` API behind the dashboard buttons, and the optional Telegram bot. Holds the owner key. | **Your VPS** (never Vercel) |
 
 The owner key must stay where you control it, so the agent runs on your own server. The dashboard is static and safe to host publicly; its "Top up" / "Freeze" buttons call the agent's `serve` API.
@@ -33,7 +33,7 @@ cp .env.example .env
 
 Set up the wallet and leash once (these are the on-chain steps):
 ```bash
-npm run wallet:create        # prints the agent address — put it in .env (AGENT_WALLET) and config/event.json
+npm run wallet:create        # prints the agent address - put it in .env (AGENT_WALLET) and config/event.json
 # fund that address with ~$5–10 USDC on Celo
 npm run register:8004        # ERC-8004 identity
 npm run grant:leash -- 10 week 30
@@ -50,7 +50,7 @@ pm2 start npm --name keepline-api       -- run serve
 pm2 start npm --name keepline-bot       -- run bot      # optional (needs TELEGRAM_* in .env)
 pm2 save && pm2 startup
 ```
-Or **systemd** — one unit per command, `WorkingDirectory=/path/to/Keepline`, `EnvironmentFile=/path/to/Keepline/.env`, `ExecStart=/usr/bin/npm run <script>`, `Restart=always`.
+Or **systemd** - one unit per command, `WorkingDirectory=/path/to/Keepline`, `EnvironmentFile=/path/to/Keepline/.env`, `ExecStart=/usr/bin/npm run <script>`, `Restart=always`.
 
 ### Expose the API over HTTPS (so the hosted dashboard can reach it)
 `serve` listens on `127.0.0.1:8787`. Put a TLS reverse proxy in front. With **Caddy**:
@@ -67,7 +67,7 @@ The agent only accepts money actions with the token, and only answers CORS to `K
 - Health: `npm run doctor` · spend: `npm run stats`
 - Freeze everyone: `npm run revoke:leash` (or the dashboard / Telegram)
 - Re-grant after a freeze: `npm run grant:leash -- 10 week 30`
-- Keep the agent wallet funded — the scheduler auto-pauses below `KEEPLINE_LOW_BALANCE_USD`.
+- Keep the agent wallet funded - the scheduler auto-pauses below `KEEPLINE_LOW_BALANCE_USD`.
 
 ## Restore / move servers
 State is in `wallet.json`, `beneficiaries.json`, `receipts.json` (git-ignored). Copy them to the new server with `.env`, or re-run `wallet:create` + `grant:leash` for a fresh session key. The on-chain leash and identity live on Celo, not on the box.

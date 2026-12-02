@@ -16,7 +16,7 @@ recordReceipt({
   id: `revoke-${Date.now()}`,
   kind: "leash",
   tsIso: new Date().toISOString(),
-  summary: "Froze everyone — session revoked",
+  summary: "Froze everyone - session revoked",
   txHash,
   explorer: txHash ? explorerTx(txHash) : undefined,
   tagged: true,

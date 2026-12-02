@@ -8,7 +8,7 @@ import { analytics, type Analytics } from "./analytics.js";
 import type { Beneficiary } from "./types.js";
 
 /**
- * The dashboard state — a single JSON the web app reads. Assembled from the real
+ * The dashboard state - a single JSON the web app reads. Assembled from the real
  * beneficiary store and receipts log plus the config, so the feed shows genuine
  * on-chain receipts (Celoscan links) and the leash shows genuine params. Written
  * to apps/web/public/state.json by export-state, and served live by serve.ts.

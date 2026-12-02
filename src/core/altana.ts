@@ -15,8 +15,8 @@ import { loadConfig, token, abapayX402Url } from "./config.js";
 /**
  * The leash: a non-custodial Altana smart-agentic wallet on Celo. The owner
  * (admin key) creates the wallet and grants the agent a SESSION key scoped to a
- * spend cap, a contract allowlist and an expiry — all enforced on-chain by the
- * Altana account contract, not by our code — and can revoke it in one tx.
+ * spend cap, a contract allowlist and an expiry - all enforced on-chain by the
+ * Altana account contract, not by our code - and can revoke it in one tx.
  *
  * Admin actions (createAgentWallet, grantLeash, revokeLeash) need the owner's
  * key, so they run where that key lives (the owner's machine / VPS). Paying and
@@ -34,7 +34,7 @@ export async function createAgentWallet(adminPrivateKey: `0x${string}`) {
 }
 
 export interface GrantLeashInput {
-  /** Owner admin key — from env where the agent runs; never committed. */
+  /** Owner admin key - from env where the agent runs; never committed. */
   adminPrivateKey: `0x${string}`;
   /** An existing wallet handle, or omit to create one. */
   wallet?: Wallet;
@@ -94,7 +94,7 @@ export async function grantLeash(
  * enforces the session spend cap, signs with the session key and retries.
  *
  * AbaPay offers only the EIP-3009 "exact" scheme on Celo, which from a smart
- * account validates via ERC-1271 — reliable with Circle USDC (FiatTokenV2_2).
+ * account validates via ERC-1271 - reliable with Circle USDC (FiatTokenV2_2).
  * The session must have approved the token as a signature checker first
  * (see prepareLeashForX402 / the grant script). Default token: USDC.
  */

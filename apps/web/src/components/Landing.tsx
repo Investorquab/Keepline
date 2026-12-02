@@ -6,7 +6,7 @@ function openApp() {
 }
 
 const FEATURES = [
-  { icon: "👪", title: "Beneficiaries", body: "Add the people you support — a phone, a meter, a smartcard — each with a bill type, an amount and a weekly schedule." },
+  { icon: "👪", title: "Beneficiaries", body: "Add the people you support - a phone, a meter, a smartcard - each with a bill type, an amount and a weekly schedule." },
   { icon: "🔁", title: "Scheduled autopilot", body: "The agent tops everyone up on their schedule, unattended. No weekly chore, no forgotten lines." },
   { icon: "🔗", title: "The Altana leash", body: "The agent pays only from a session key capped, allow-listed and time-boxed on-chain. It can't spend outside its leash." },
   { icon: "🧊", title: "Freeze everyone", body: "One transaction from your owner key revokes the agent's authority everywhere. A refusal always wins." },
@@ -15,9 +15,9 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Add the people you support", body: "Mum's airtime, the kids' data, staff lines, the shop's prepaid meter — each with a weekly amount." },
+  { n: "1", title: "Add the people you support", body: "Mum's airtime, the kids' data, staff lines, the shop's prepaid meter - each with a weekly amount." },
   { n: "2", title: "Grant the leash", body: "One command gives the agent a session key with a spend cap, an allowlist and an expiry, enforced on-chain." },
-  { n: "3", title: "It keeps them topped up", body: "The agent pays real bills via AbaPay (x402 on Celo). You watch the receipts — and freeze everyone in one tap." },
+  { n: "3", title: "It keeps them topped up", body: "The agent pays real bills via AbaPay (x402 on Celo). You watch the receipts - and freeze everyone in one tap." },
 ];
 
 export function Landing() {
@@ -33,11 +33,11 @@ export function Landing() {
 
       <section className="lp-hero">
         <div className="lp-hero-copy">
-          <span className="lp-eyebrow">Celo × Loops House · Altana Agent Wallets</span>
-          <h1>Keep the people you support topped up — from an agent you can freeze in one tap.</h1>
+          <span className="lp-eyebrow">Non-custodial · Celo</span>
+          <h1>Keep the people you support topped up - from an agent you can freeze in one tap.</h1>
           <p>
-            Keepline keeps your family's phones, your staff's lines and your shop's prepaid meter from running dry —
-            airtime, data, electricity and cable — paying real bills automatically. The agent acts only from a
+            Keepline keeps your family's phones, your staff's lines and your shop's prepaid meter from running dry -
+            airtime, data, electricity and cable - paying real bills automatically. The agent acts only from a
             revocable Altana session key, so you can leave it running and still cut it off in one transaction.
           </p>
           <div className="lp-cta">
@@ -68,10 +68,10 @@ export function Landing() {
       </section>
 
       <section className="lp-section">
-        <h2>The weekly top-up chore — handled, safely</h2>
+        <h2>The weekly top-up chore - handled, safely</h2>
         <p className="lp-lead">
           Across Nigeria and much of the world, people top up <em>other</em> people every week. Today that's a manual
-          task you forget until a line goes dead — or you hand a script your private key and hope. Keepline does it
+          task you forget until a line goes dead - or you hand a script your private key and hope. Keepline does it
           unattended, under a leash you control.
         </p>
         <div className="lp-steps">
@@ -110,7 +110,7 @@ export function Landing() {
           <span className="chip">Non-custodial</span>
           <span className="chip">A refusal always wins</span>
         </div>
-        <div>Built for Agents Open for Business (Celo × Loops House) · Track 4 — Altana Agent Wallets</div>
+        <div>Keepline · recurring payments on a leash you control · Celo</div>
       </footer>
     </div>
   );

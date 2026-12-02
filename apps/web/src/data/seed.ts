@@ -46,7 +46,7 @@ export const SEED_STATE: DashboardState = {
       id: "demo-2",
       kind: "payment",
       title: "Topped up Shop prepaid meter (₦1000 electricity)",
-      detail: "Scheduled autopilot run — paid AbaPay via x402, under the cap",
+      detail: "Scheduled autopilot run - paid AbaPay via x402, under the cap",
       usd: "0.81",
       status: "demo",
       tsIso: new Date(Date.now() - 26 * 3600_000).toISOString(),
@@ -54,7 +54,7 @@ export const SEED_STATE: DashboardState = {
     {
       id: "demo-3",
       kind: "leash",
-      title: "Leash granted — $10/week cap · AbaPay + stablecoins allowlist",
+      title: "Leash granted - $10/week cap · AbaPay + stablecoins allowlist",
       detail: "Owner key authorised a scoped session key; expiry in 6 days",
       status: "demo",
       tsIso: new Date(Date.now() - 27 * 3600_000).toISOString(),

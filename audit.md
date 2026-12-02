@@ -1,7 +1,7 @@
-# Keepline — internal security audit
+# Keepline - internal security audit
 
 **Scope:** the Keepline repository. **Commit audited:** `3d6d1fb`, fixes at `dbf8805`. **Date:** 2026-12-02.
-**Auditor:** internal (the build session). This is an *internally audited* report — no independent third party has reviewed it.
+**Auditor:** internal (the build session). This is an *internally audited* report - no independent third party has reviewed it.
 **Live targets:** none. Nothing is deployed yet, so no live attacks were performed. The live x402 payment leg (signing from the leashed session against AbaPay on mainnet) is an owner-run spike and had not been executed at audit time.
 
 ## Method
@@ -17,8 +17,8 @@ Attacker → fixer → attacker. Read the money and trust code first, mapped pro
 | ID | Severity | What was wrong | How shown | Fix | Commit | Re-verified |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-1 | Medium | The agent API (`serve.ts`) bound all interfaces with CORS `*` and no auth → any local page/process could POST `/freeze` (DoS the agent) or `/topup/:id` (spend, bounded by the cap) | Code review + unit test of the access rule | Bind `127.0.0.1`; money actions require a shared `KEEPLINE_API_TOKEN` (refused until set); CORS reflected only to localhost origins | `dbf8805` | `test/security.test.ts` F-1 (4 assertions) |
-| F-2 | Low | The in-code money gate recomputed the leash expiry as `now + ttl` each call, so `canPay` never refused on expiry — the "expiry" defence-in-depth was a no-op (the on-chain session still enforced it) | Unit test: an expired persisted leash was accepted before the fix | Persist the real session expiry/cap/period at grant (`leash-store`); `currentLeash` reads it | `dbf8805` | `test/security.test.ts` F-2 (2 assertions) |
-| F-3 | Info (residual) | The hard `MAX_USD` guard and the gate use the *quoted* price; the amount AbaPay charges at settlement could differ (TOCTOU) | Reasoning | Accepted: the Altana session's on-chain spend cap, and `fetchWithX402`'s `checkSpendCap` (on by default), both bind the *signed* amount — an over-cap pay is refused at signing, not settled | — | covered by on-chain cap |
+| F-2 | Low | The in-code money gate recomputed the leash expiry as `now + ttl` each call, so `canPay` never refused on expiry - the "expiry" defence-in-depth was a no-op (the on-chain session still enforced it) | Unit test: an expired persisted leash was accepted before the fix | Persist the real session expiry/cap/period at grant (`leash-store`); `currentLeash` reads it | `dbf8805` | `test/security.test.ts` F-2 (2 assertions) |
+| F-3 | Info (residual) | The hard `MAX_USD` guard and the gate use the *quoted* price; the amount AbaPay charges at settlement could differ (TOCTOU) | Reasoning | Accepted: the Altana session's on-chain spend cap, and `fetchWithX402`'s `checkSpendCap` (on by default), both bind the *signed* amount - an over-cap pay is refused at signing, not settled | - | covered by on-chain cap |
 
 **Variant analysis.** F-2's root cause (a path/value resolved at module import instead of at call time) was found to also affect `leash-store`'s state-file path; fixed in the same commit. The sibling in `beneficiaries` had already been fixed in M1.
 
@@ -30,7 +30,7 @@ Attacker → fixer → attacker. Read the money and trust code first, mapped pro
 - **Owner key never on disk:** read from `OWNER_PRIVATE_KEY` in the environment only. `wallet.json` holds the *session* key (scoped by the on-chain leash, revocable in one tx) and is git-ignored.
 
 ## Not tested / residual risk
-- The live signed x402 payment from the leashed session against AbaPay on mainnet (owner-run spike, pending funds) — the on-chain leash is enforced by Altana's account contract, not by this code.
+- The live signed x402 payment from the leashed session against AbaPay on mainnet (owner-run spike, pending funds) - the on-chain leash is enforced by Altana's account contract, not by this code.
 - Third-party code: `@altananetwork/sdk`, `abapay-sdk`, AbaPay's service.
 - No independent third-party audit.
 

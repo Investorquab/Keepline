@@ -48,7 +48,7 @@ export function LeashSetup() {
         <div className="leash-cap"><span className="big">${usd(leash.capUsd)}</span><span className="unit">USDC / {leash.period}</span></div>
         <div className="kv"><span className="k">expires</span><span className="v">{exp.expired ? "expired" : `in ${exp.text}`}</span></div>
         {leash.txHash && <div className="kv"><span className="k">grant tx</span><span className="v"><a href={explorerTx(leash.txHash)} target="_blank" rel="noreferrer">{shortAddr(leash.txHash, 8, 6)} ↗</a></span></div>}
-        <div style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 7px", fontWeight: 600 }}>Allowlist — all the agent may touch</div>
+        <div style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 7px", fontWeight: 600 }}>Allowlist - all the agent may touch</div>
         <div className="allow-list">
           {allowlist().map((a) => (
             <div className="allow-row" key={a}>
@@ -72,7 +72,7 @@ export function LeashSetup() {
     <div className="card">
       <div className="card-head"><span className="card-title">② Grant your leash</span></div>
       <p style={{ color: "var(--mint)", fontSize: 13.5, margin: "0 0 14px", lineHeight: 1.5 }}>
-        Set the most the agent may spend, and for how long. It's enforced on-chain — the agent can never exceed it,
+        Set the most the agent may spend, and for how long. It's enforced on-chain - the agent can never exceed it,
         and you can freeze it anytime. This first action also activates your wallet on-chain.
       </p>
       <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
@@ -99,6 +99,6 @@ export function LeashSetup() {
 function friendly(e: any): string {
   const m = String(e?.message ?? e);
   if (/NotAllowed|aborted|cancel/i.test(m)) return "Passkey prompt was dismissed. Try again and approve it.";
-  if (/insufficient|fee|balance/i.test(m)) return "The relay couldn't take its fee — make sure the wallet holds a little USDC or CELO, then retry.";
+  if (/insufficient|fee|balance/i.test(m)) return "The relay couldn't take its fee - make sure the wallet holds a little USDC or CELO, then retry.";
   return m.slice(0, 220);
 }

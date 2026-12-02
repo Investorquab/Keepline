@@ -3,7 +3,7 @@ import type { DashboardState } from "../data/types";
 import { explorerAddr } from "../data/config";
 import { shortAddr, expiryCountdown, usd } from "../lib/format";
 
-/** The live Altana leash: cap, allowlist, expiry — with the "Freeze everyone" kill switch. */
+/** The live Altana leash: cap, allowlist, expiry - with the "Freeze everyone" kill switch. */
 export function LeashCard({
   leash,
   onFreeze,
@@ -60,7 +60,7 @@ export function LeashCard({
       </div>
 
       <div style={{ fontSize: 12, color: "var(--muted)", margin: "14px 0 7px", fontWeight: 600 }}>
-        Contract allowlist — the only addresses the agent may touch
+        Contract allowlist - the only addresses the agent may touch
       </div>
       <div className="allow-list">
         {leash.allowlist.map((a) => (
@@ -74,12 +74,12 @@ export function LeashCard({
       </div>
 
       {revoked ? (
-        <div className="revoked-banner">⛔ EVERYONE FROZEN — the agent can no longer top up anyone.</div>
+        <div className="revoked-banner">⛔ EVERYONE FROZEN - the agent can no longer top up anyone.</div>
       ) : (
         <div className="revoke-zone">
           <h4>Freeze everyone</h4>
           <p>
-            One transaction from the owner key ends the agent's authority everywhere — no beneficiary can be
+            One transaction from the owner key ends the agent's authority everywhere - no beneficiary can be
             topped up again until you re-grant. A refusal always wins.
           </p>
           {!confirm ? (

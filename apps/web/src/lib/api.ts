@@ -15,7 +15,7 @@ export async function loadState(): Promise<Loaded> {
       const r = await fetch(`${base}/state`, { signal: AbortSignal.timeout(2500) });
       if (r.ok) return { state: await r.json(), source: "agent" };
     } catch {
-      /* agent not running — fall through */
+      /* agent not running - fall through */
     }
   }
   try {
@@ -38,7 +38,7 @@ export async function topup(id: string): Promise<ActionResult> {
   return act(`/topup/${id}`);
 }
 
-/** Freeze everyone — revoke the leash through the running agent. */
+/** Freeze everyone - revoke the leash through the running agent. */
 export async function freeze(): Promise<ActionResult> {
   return act("/freeze");
 }
@@ -49,7 +49,7 @@ async function act(path: string): Promise<ActionResult> {
     return {
       ok: false,
       error:
-        "Agent not connected. Start it where your owner key lives:  OWNER_PRIVATE_KEY=0x… KEEPLINE_API_TOKEN=… npm run serve  — then open this dashboard with ?agent=http://localhost:8787&token=…",
+        "Agent not connected. Start it where your owner key lives:  OWNER_PRIVATE_KEY=0x… KEEPLINE_API_TOKEN=… npm run serve  - then open this dashboard with ?agent=http://localhost:8787&token=…",
     };
   const token = new URLSearchParams(location.search).get("token") ?? "";
   try {

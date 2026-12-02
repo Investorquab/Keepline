@@ -6,7 +6,7 @@ import { loadConfig } from "./config.js";
  * ERC-8021 attribution. Every transaction BillLeash sends must carry the
  * developer's loops tag, or loops never counts it. x402 settlements are
  * submitted by the facilitator and cannot be tagged by us (PayTo registration
- * credits those instead) — so we tag everything we broadcast ourselves:
+ * credits those instead) - so we tag everything we broadcast ourselves:
  * Textile FX swaps, ERC-20 approvals, and direct transfers.
  */
 

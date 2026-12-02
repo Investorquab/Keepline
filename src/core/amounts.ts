@@ -1,6 +1,6 @@
 /**
  * Decimal-aware amount helpers. Token decimals on Celo vary (cNGN 6, IDRX 2,
- * wARS 18, USD₮ 6), so never hardcode 1e18 — always pass the token's decimals.
+ * wARS 18, USD₮ 6), so never hardcode 1e18 - always pass the token's decimals.
  */
 
 /** Parse a human amount ("50000", "1.5") into base units for a token's decimals. */

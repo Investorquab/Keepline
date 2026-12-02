@@ -2,7 +2,7 @@ import type { Beneficiary, Decision, Schedule } from "./types.js";
 import { loadReceipts } from "./receipts.js";
 
 /**
- * Per-beneficiary spend caps — a limit on each person on top of the global
+ * Per-beneficiary spend caps - a limit on each person on top of the global
  * leash. "Mum gets at most $3 of airtime a week" even if the shared $10/week
  * cap has room. Spend is read from the receipts tagged with the beneficiary id.
  */

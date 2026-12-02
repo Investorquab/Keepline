@@ -1,7 +1,7 @@
 import { createClient, CELO, type Wallet, type Session } from "@altananetwork/sdk";
 
 /**
- * The user's own Altana wallet — created and operated in their browser with a
+ * The user's own Altana wallet - created and operated in their browser with a
  * passkey (WebAuthn). Non-custodial: the key never leaves their device, and we
  * never see it. The wallet address is remembered locally; the signer is
  * re-derived on demand with the passkey (recoverFromPasskey), so nothing secret

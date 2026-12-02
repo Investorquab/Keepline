@@ -56,7 +56,7 @@ export function SponsorModal({
       </p>
 
       {!hasWallet ? (
-        <div className="hint">The agent wallet isn't set up yet — ask the owner to run it first.</div>
+        <div className="hint">The agent wallet isn't set up yet - ask the owner to run it first.</div>
       ) : (
         <>
           <div style={{ display: "flex", gap: 7, marginBottom: 12 }}>
@@ -77,7 +77,7 @@ export function SponsorModal({
             </div>
           )}
           <a className="btn btn-primary btn-lg" style={{ width: "100%", marginBottom: 8 }} href={uri}>
-            Open in wallet — send ${amount} USDC
+            Open in wallet - send ${amount} USDC
           </a>
           <div className="kv">
             <span className="k">agent wallet</span>

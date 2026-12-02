@@ -60,7 +60,7 @@ export function buildServer() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   buildServer().listen(PORT, HOST, () =>
     console.log(
-      `Keepline agent API on http://${HOST}:${PORT}  (token ${process.env.KEEPLINE_API_TOKEN ? "required" : "NOT SET — POST disabled"})`,
+      `Keepline agent API on http://${HOST}:${PORT}  (token ${process.env.KEEPLINE_API_TOKEN ? "required" : "NOT SET - POST disabled"})`,
     ),
   );
 }

@@ -31,7 +31,7 @@ async function pass() {
   if (runway && Number(runway.balanceUsd) < LOW_BALANCE_USD) {
     console.warn(new Date().toISOString(), `paused: balance $${runway.balanceUsd} below floor $${LOW_BALANCE_USD}`);
     if (!warnedLow) {
-      await notifyOwner(`⚠️ *Keepline paused* — balance $${runway.balanceUsd} is below $${LOW_BALANCE_USD}. Top up the agent wallet to resume.`);
+      await notifyOwner(`⚠️ *Keepline paused* - balance $${runway.balanceUsd} is below $${LOW_BALANCE_USD}. Top up the agent wallet to resume.`);
       warnedLow = true;
     }
     return;

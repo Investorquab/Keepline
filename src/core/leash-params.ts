@@ -5,7 +5,7 @@ import { loadLeashMeta } from "./leash-store.js";
 
 /**
  * The leash the owner grants the agent: the allowlist is exactly the contracts
- * the agent may touch to pay AbaPay — AbaPay's x402 payTo and the stablecoins it
+ * the agent may touch to pay AbaPay - AbaPay's x402 payTo and the stablecoins it
  * may spend. Nothing else can be called.
  */
 export function defaultAllowlist(): `0x${string}`[] {
@@ -30,7 +30,7 @@ export const DEFAULT_LEASH: LeashParams = {
 /**
  * Build the in-code Leash view (for the money gate) from the REAL granted leash
  * + receipts this period. The expiry and cap come from the session recorded at
- * grant time (leash-store), not a fresh recomputation — so the gate actually
+ * grant time (leash-store), not a fresh recomputation - so the gate actually
  * refuses once the on-chain session has expired (F-2). Falls back to params
  * only when no leash has been granted yet (e.g. the dashboard preview).
  */

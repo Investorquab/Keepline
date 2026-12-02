@@ -51,7 +51,7 @@ async function handle(chatId: number, text: string) {
     }
     if (c.cmd === "list") {
       const list = loadBeneficiaries()
-        .map((b) => `${b.paused ? "⏸" : "▶"} \`${b.id}\` ${b.label} — ${b.plan ?? "₦" + b.naira} ${b.schedule}`)
+        .map((b) => `${b.paused ? "⏸" : "▶"} \`${b.id}\` ${b.label} - ${b.plan ?? "₦" + b.naira} ${b.schedule}`)
         .join("\n");
       return void (await send(chatId, list || "No beneficiaries yet."));
     }

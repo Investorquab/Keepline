@@ -9,7 +9,7 @@ const ICON: Record<string, string> = {
 };
 
 function nextLabel(iso?: string): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const secs = (new Date(iso).getTime() - Date.now()) / 1000;
   if (secs <= 0) return "due now";
   const days = Math.floor(secs / 86400);
@@ -17,7 +17,7 @@ function nextLabel(iso?: string): string {
   return `in ${Math.max(1, Math.floor(secs / 3600))}h`;
 }
 
-/** The people you keep topped up — the heart of Keepline. Each has a "Top up now". */
+/** The people you keep topped up - the heart of Keepline. Each has a "Top up now". */
 export function BeneficiaryList({
   beneficiaries,
   onTopup,
@@ -39,7 +39,7 @@ export function BeneficiaryList({
       </div>
       {beneficiaries.length === 0 ? (
         <div style={{ color: "var(--muted)", fontSize: 14, padding: "8px 2px" }}>
-          No beneficiaries yet — add one: <span className="mono">npm run beneficiary -- add mum AIRTIME mtn 0803… 500 weekly</span>
+          No beneficiaries yet - add one: <span className="mono">npm run beneficiary -- add mum AIRTIME mtn 0803… 500 weekly</span>
         </div>
       ) : (
         <div className="feed">

@@ -3,7 +3,7 @@ import { quote } from "../src/core/abapay.js";
 import type { Beneficiary } from "../src/core/types.js";
 
 /**
- * Read-only price check — no key, no funds, no payment.
+ * Read-only price check - no key, no funds, no payment.
  *   npm run quote -- AIRTIME mtn 08031234567 100
  *   npm run quote -- DATA mtn-data 08031234567 --plan mtn-10mb-100
  */

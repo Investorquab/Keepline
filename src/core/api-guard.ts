@@ -7,7 +7,7 @@
 /**
  * CORS headers for a request origin. Localhost is always allowed (local demo);
  * a hosted dashboard origin (e.g. the Vercel URL) is allowed when passed in
- * `allowed` — set KEEPLINE_ALLOWED_ORIGIN on the agent to your dashboard URL.
+ * `allowed` - set KEEPLINE_ALLOWED_ORIGIN on the agent to your dashboard URL.
  * Any other origin gets no CORS headers.
  */
 export function corsFor(origin: string | undefined, allowed: string[] = []): Record<string, string> {

@@ -4,7 +4,7 @@ import { loadConfig } from "./config.js";
 import { loadReceipts } from "./receipts.js";
 
 /**
- * The agent wallet's stablecoin balances and a runway estimate — how many more
+ * The agent wallet's stablecoin balances and a runway estimate - how many more
  * top-ups it can make before it runs dry. All read-only (no keys, no spend).
  */
 function pc() {

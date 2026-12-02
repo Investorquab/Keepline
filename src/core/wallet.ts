@@ -5,7 +5,7 @@ import { loadConfig } from "./config.js";
 
 /**
  * viem clients for the agent. The private key comes from AGENT_PRIVATE_KEY in
- * the environment where the agent runs — never from this repo. The public
+ * the environment where the agent runs - never from this repo. The public
  * client needs no key and works anywhere.
  */
 export function publicClient() {

@@ -4,7 +4,7 @@ import { CHAIN, CONTRACTS, TOKENS } from "../data/config";
 
 /**
  * Read-only chain access for the dashboard. Every call is a plain eth_call
- * against Celo mainnet — no keys, no spend — safe in any viewer's browser.
+ * against Celo mainnet - no keys, no spend - safe in any viewer's browser.
  */
 export function publicClient() {
   return createPublicClient({ chain: celo, transport: http(CHAIN.rpc) });
@@ -31,7 +31,7 @@ export async function readRegistered(wallet?: string): Promise<boolean | null> {
 }
 
 export interface BalanceInfo {
-  /** Total of the stablecoins — what actually pays bills over x402. */
+  /** Total of the stablecoins - what actually pays bills over x402. */
   balanceUsd: number;
   byToken: Record<string, number>;
   /** Native CELO balance (gas), for display. */
@@ -69,7 +69,7 @@ export async function readBalances(wallet?: string): Promise<BalanceInfo | null>
   }
 }
 
-/** Current mainnet block — a small "we really are on-chain" liveness proof. */
+/** Current mainnet block - a small "we really are on-chain" liveness proof. */
 export async function readBlock(): Promise<bigint | null> {
   try {
     return await publicClient().getBlockNumber();

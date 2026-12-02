@@ -6,8 +6,8 @@ import { loadBeneficiaries } from "../src/core/beneficiaries.js";
 
 /** Health check: wallet, balances, runway, leash, beneficiaries. Read-only. */
 const c = loadConfig();
-console.log("Keepline doctor —", c.network.name);
-console.log("agent wallet:", agentWalletReady() ? c.agentWallet : "(not set — run: npm run wallet:create)");
+console.log("Keepline doctor -", c.network.name);
+console.log("agent wallet:", agentWalletReady() ? c.agentWallet : "(not set - run: npm run wallet:create)");
 
 if (agentWalletReady()) {
   const r = await agentRunway();

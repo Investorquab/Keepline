@@ -5,7 +5,7 @@ import { loadConfig } from "./config.js";
  * Append-only receipts log. Every money-moving leg BillLeash performs (an FX
  * swap, an x402 payment, a card checkout) is recorded here with its tx hash so
  * the dashboard and the submission can show a verifiable trail. The file is
- * local state (receipts.json, git-ignored) — the on-chain tx is the real proof.
+ * local state (receipts.json, git-ignored) - the on-chain tx is the real proof.
  */
 export interface Receipt {
   id: string;

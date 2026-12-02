@@ -9,7 +9,7 @@ import { readBlock, readBalances, type BalanceInfo } from "./lib/chain";
 import { loadState, topup, freeze, type Loaded } from "./lib/api";
 import { usd } from "./lib/format";
 
-/** The app: a clean, functional control panel. No marketing — just the tool. */
+/** The app: a clean, functional control panel. No marketing - just the tool. */
 export default function Dashboard() {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [block, setBlock] = useState<bigint | null>(null);
@@ -101,13 +101,13 @@ export default function Dashboard() {
         <div className="hint" style={{ marginTop: 0, marginBottom: 16 }}>
           {source === "file"
             ? "Read-only view. To press Top up / Freeze live, run the agent (npm run serve) and open this app with ?agent=http://localhost:8787&token=…"
-            : "Preview with demo data — run the agent and export real state to replace it."}
+            : "Preview with demo data - run the agent and export real state to replace it."}
         </div>
       )}
 
       <div className="app-stats">
         <div className="stat"><div className="k">Beneficiaries</div><div className="v">{state.beneficiaries.length}</div><div className="s">people kept up</div></div>
-        <div className="stat"><div className="k">Leash</div><div className="v" style={{ color: frozen ? "var(--danger)" : "var(--lime-bright)" }}>{frozen ? "Frozen" : state.leash.status === "ungranted" ? "—" : "Active"}</div><div className="s">${usd(cap)}/{state.leash.period}</div></div>
+        <div className="stat"><div className="k">Leash</div><div className="v" style={{ color: frozen ? "var(--danger)" : "var(--lime-bright)" }}>{frozen ? "Frozen" : state.leash.status === "ungranted" ? "-" : "Active"}</div><div className="s">${usd(cap)}/{state.leash.period}</div></div>
         <div className="stat"><div className="k">Remaining</div><div className="v">${usd(remaining)}</div><div className="s">this {state.leash.period}</div></div>
         <div className="stat"><div className="k">Delivered</div><div className="v">{paid.length || state.analytics?.count || 0}</div><div className="s">top-ups</div></div>
       </div>

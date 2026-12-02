@@ -17,7 +17,7 @@ import { notifyOwner } from "../src/core/notify.js";
 const id = process.argv[2];
 if (!id) {
   console.error("usage: npm run topup -- <beneficiaryId>");
-  console.error("known:", loadBeneficiaries().map((b) => b.id).join(", ") || "(none — add with: npm run beneficiary -- add …)");
+  console.error("known:", loadBeneficiaries().map((b) => b.id).join(", ") || "(none - add with: npm run beneficiary -- add …)");
   process.exit(1);
 }
 const b = getBeneficiary(id);
@@ -69,7 +69,7 @@ if (ok) {
   updateBeneficiary(b.id, { nextRunIso: nextRun(b.schedule, new Date()).toISOString() });
   const link = txHash ? explorerTx(txHash) : "(status " + (body.status ?? res.status) + ")";
   console.log(`✓ Topped up ${b.label}.`, link);
-  await notifyOwner(`✓ Topped up *${b.label}* — ₦${q.naira} ${b.service} · $${q.usd.toFixed(2)}\n${link}`);
+  await notifyOwner(`✓ Topped up *${b.label}* - ₦${q.naira} ${b.service} · $${q.usd.toFixed(2)}\n${link}`);
 } else {
   const msg = `✗ Failed: HTTP ${res.status} ${body.message ?? body.error ?? ""}`;
   console.error(msg);

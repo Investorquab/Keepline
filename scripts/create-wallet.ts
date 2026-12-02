@@ -3,7 +3,7 @@ import { createAgentWallet } from "../src/core/altana.js";
 import { ownerKey, saveWallet } from "../src/core/leash-store.js";
 
 /**
- * Create the agent's Altana smart wallet (counterfactual — no on-chain tx yet).
+ * Create the agent's Altana smart wallet (counterfactual - no on-chain tx yet).
  * Prints the address to fund with ~$5–10 USDC on Celo, and saves the handle.
  *   OWNER_PRIVATE_KEY=0x… npm run wallet:create
  */

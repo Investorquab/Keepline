@@ -51,7 +51,7 @@ switch (cmd) {
       schedule: (schedule && !schedule.startsWith("--") ? schedule : "weekly") as Beneficiary["schedule"],
     };
     addBeneficiary(b);
-    console.log(`added ${b.label} (${b.id}) — next top-up ${b.nextRunIso}`);
+    console.log(`added ${b.label} (${b.id}) - next top-up ${b.nextRunIso}`);
     break;
   }
   case "pause": updateBeneficiary(rest[0], { paused: true }); console.log("paused", rest[0]); break;

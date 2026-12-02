@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import type { Beneficiary, Schedule } from "./types.js";
 
 /**
- * The beneficiary store — the people (and meters) the owner keeps topped up.
+ * The beneficiary store - the people (and meters) the owner keeps topped up.
  * Local state in beneficiaries.json (git-ignored). CRUD only; paying and
  * scheduling read from here.
  */

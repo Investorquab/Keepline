@@ -1,5 +1,5 @@
 /**
- * Telegram helpers — pure parsing/authorization logic, extracted so it can be
+ * Telegram helpers - pure parsing/authorization logic, extracted so it can be
  * tested without the network. The bot (scripts/telegram-bot.ts) and the
  * notifier (notify.ts) use these.
  */
@@ -52,8 +52,8 @@ export function isAuthorizedChat(chatId: number | string, allowed: string | unde
 
 export const HELP_TEXT = [
   "🔗 *Keepline*",
-  "/status — the leash, cap and runway",
-  "/list — the people you keep topped up",
-  "/topup <id> — top up one beneficiary now",
-  "/freeze — Freeze everyone (revoke the leash)",
+  "/status - the leash, cap and runway",
+  "/list - the people you keep topped up",
+  "/topup <id> - top up one beneficiary now",
+  "/freeze - Freeze everyone (revoke the leash)",
 ].join("\n");

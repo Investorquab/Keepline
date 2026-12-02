@@ -9,17 +9,17 @@ import { recordReceipt, explorerTx } from "../src/core/receipts.js";
  * Register the agent's ERC-8004 identity on the Altana wallet. Admin-only (the
  * identity NFT is minted to the wallet; the ERC-8004 registry is not on the
  * session allowlist, so this uses the owner signer). The identity record is a
- * self-contained data: URI — no hosting needed.
+ * self-contained data: URI - no hosting needed.
  *   OWNER_PRIVATE_KEY=0x… npm run register:8004
  */
 const store = loadStore();
-if (!store) throw new Error("no wallet yet — run: npm run wallet:create");
+if (!store) throw new Error("no wallet yet - run: npm run wallet:create");
 const c = loadConfig();
 
 const record = {
   name: "Keepline",
   description:
-    "Keeps the people you support topped up automatically — airtime, data, electricity, cable — via AbaPay (x402 on Celo), from a revocable Altana session-key wallet.",
+    "Keeps the people you support topped up automatically - airtime, data, electricity, cable - via AbaPay (x402 on Celo), from a revocable Altana session-key wallet.",
   url: "https://github.com/", // set to the repo URL at submission
   chain: "celo",
   chainId: c.network.chainId,

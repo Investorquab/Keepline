@@ -4,7 +4,7 @@ import { keeplineClient, currentWallet } from "./wallet";
 import { CONTRACTS, TOKENS } from "../data/config";
 
 /**
- * The user's leash — a session key they grant (signed by their passkey), scoped
+ * The user's leash - a session key they grant (signed by their passkey), scoped
  * on-chain to a USDC spend cap, an allowlist (AbaPay + the stablecoins) and an
  * expiry. Granting is the wallet's first on-chain action, so it also registers
  * the wallet in the KeyStore (making it recoverable on other devices).
@@ -73,7 +73,7 @@ export async function grantLeash(capUsd: string, period: "week" | "month", ttlDa
   return saved;
 }
 
-/** Revoke the leash — "freeze everyone" (prompts the passkey). */
+/** Revoke the leash - "freeze everyone" (prompts the passkey). */
 export async function revokeLeash(): Promise<string | undefined> {
   const u = currentWallet();
   const saved = savedLeash();

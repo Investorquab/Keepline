@@ -2,7 +2,7 @@ import type { Leash, Decision } from "./types.js";
 import { loadConfig } from "./config.js";
 
 /**
- * The money gate. Rules in code decide whether a top-up may proceed — a model
+ * The money gate. Rules in code decide whether a top-up may proceed - a model
  * never does, and a refusal always wins. These mirror the Altana session limits
  * (which also enforce them on-chain); checking here first gives a clear reason
  * and avoids a wasted, reverting transaction.
