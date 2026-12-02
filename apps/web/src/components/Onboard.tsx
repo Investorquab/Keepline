@@ -88,6 +88,8 @@ function Foot() {
 
 function friendly(e: any): string {
   const m = String(e?.message ?? e);
+  if (/no keys registered|KeyStore|not registered/i.test(m))
+    return "That wallet isn't activated on-chain yet — a wallet registers on its first action (granting your leash). Finish setup (fund + grant) on the device you created it on, then it unlocks anywhere. Or create a fresh one.";
   if (/NotAllowed|aborted|cancel/i.test(m)) return "Passkey prompt was dismissed. Try again and approve it.";
   if (/not supported|unsupported|SecurityError|origin/i.test(m)) return "This browser/device can't create a passkey here. Try a passkey-capable browser on https.";
   return m.slice(0, 180);
