@@ -6,7 +6,7 @@ Keepline keeps your family's phones, your staff's lines and your shop's prepaid 
 
 Built for **Agents Open for Business** (Celo × Loops House), **Track 4 — Altana Agent Wallets**. Runs on **Celo mainnet**.
 
-> Live dashboard: _to be added after first deploy._
+**▶ Live: https://keepline-sable.vercel.app** · the app opens at [`/#app`](https://keepline-sable.vercel.app/#app)
 
 ![Keepline landing page](docs/screenshots/landing.png)
 *The landing page. The app itself (a clean control panel) opens at `#app`:*
