@@ -5,6 +5,7 @@ import { readBalances, type BalanceInfo } from "../lib/chain";
 import { eip681 } from "../lib/sponsor";
 import { explorerAddr } from "../data/config";
 import { shortAddr, usd } from "../lib/format";
+import { LeashSetup } from "./LeashSetup";
 
 /** After onboarding: show the user's wallet, let them fund it, and go to setup. */
 export function WalletHome({ onReset }: { onReset: () => void }) {
@@ -85,15 +86,8 @@ export function WalletHome({ onReset }: { onReset: () => void }) {
         </div>
       </div>
 
-      <div className="card" style={{ marginTop: 18, textAlign: "center" }}>
-        <div className="card-title" style={{ justifyContent: "center", marginBottom: 8 }}>② Next: your payments &amp; leash</div>
-        <p style={{ color: "var(--mint)", fontSize: 13.5, maxWidth: "60ch", margin: "0 auto 14px" }}>
-          Add the recurring payments you want — a family member's airtime, your own AI/API bills, any x402 endpoint —
-          each with its own cap and schedule, then grant the leash. Enabled once your wallet is funded.
-        </p>
-        <button className="btn btn-primary btn-lg" disabled={!funded} title={funded ? undefined : "Fund your wallet first"}>
-          Set up payments →
-        </button>
+      <div style={{ marginTop: 18 }}>
+        <LeashSetup />
       </div>
       <footer className="foot"><div>Keepline · non-custodial · your key never leaves your device</div></footer>
     </div>
