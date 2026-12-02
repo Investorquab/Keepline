@@ -115,6 +115,16 @@ export default function App() {
                 : "Preview with demo data. Run the agent and export real state to replace this."}
             </div>
           )}
+          <div className="hero-cta">
+            {state.beneficiaries[0] && (
+              <button className="btn btn-sponsor btn-lg" onClick={() => setSponsorId(state.beneficiaries[0].id)}>
+                💚 Sponsor a line
+              </button>
+            )}
+            <a className="btn btn-outline btn-lg" href={BRAND.repo} target="_blank" rel="noreferrer">
+              View the code ↗
+            </a>
+          </div>
         </div>
         <div className="hero-stats">
           <div className="stat">

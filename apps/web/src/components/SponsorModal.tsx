@@ -73,7 +73,7 @@ export function SponsorModal({
           </div>
           {qr && (
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
-              <img src={qr} alt="Scan to sponsor" width={200} height={200} style={{ borderRadius: 12, background: "#fff", padding: 8 }} />
+              <img className="qr-frame" src={qr} alt="Scan to sponsor" width={200} height={200} />
             </div>
           )}
           <a className="btn btn-primary btn-lg" style={{ width: "100%", marginBottom: 8 }} href={uri}>

@@ -272,3 +272,53 @@ a:hover { text-decoration: underline; }
   border: 1px solid rgba(159, 211, 185, 0.18);
   border-radius: 10px;
 }
+
+/* ===== Keepline UI polish ===== */
+
+/* Card entrance + hover lift */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.card, .hero { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.grid .col > .card:nth-child(2) { animation-delay: 0.06s; }
+.card { transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+.card:hover { transform: translateY(-2px); border-color: rgba(166, 224, 57, 0.28); }
+
+/* Keyboard focus visibility (a11y) */
+.btn:focus-visible, .ghost-btn:focus-visible, a:focus-visible { outline: 2px solid var(--lime-bright); outline-offset: 2px; border-radius: 10px; }
+
+/* Stat cards: subtle top accent + hover */
+.stat { transition: border-color 0.18s ease, background 0.18s ease; position: relative; }
+.stat:hover { border-color: var(--line); background: rgba(4, 25, 18, 0.72); }
+
+/* Hero action row */
+.hero-cta { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+/* Category avatar for beneficiaries */
+.avatar { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; border: 1px solid var(--line-soft); }
+.avatar.AIRTIME { background: rgba(94, 170, 255, 0.16); }
+.avatar.DATA { background: rgba(179, 136, 255, 0.16); }
+.avatar.ELECTRICITY { background: rgba(255, 207, 92, 0.16); }
+.avatar.CABLE { background: rgba(255, 138, 180, 0.16); }
+.avatar.EDUCATION { background: rgba(120, 224, 178, 0.16); }
+
+/* Beneficiary row hover */
+.feed-item { transition: border-color 0.16s ease, background 0.16s ease; }
+.feed-item:hover { border-color: var(--line); background: rgba(4, 25, 18, 0.58); }
+
+/* Action button cluster wraps cleanly on small screens */
+.row-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Sponsor button accent */
+.btn-sponsor { background: rgba(255, 138, 180, 0.12); border-color: rgba(255, 138, 180, 0.3); color: #ffc2d6; }
+.btn-sponsor:hover { border-color: #ff8ab4; color: #ffd6e4; }
+
+/* Toast slide-up */
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.toast { animation: toastin 0.25s ease both; border-left: 3px solid var(--lime); }
+
+/* QR card frame */
+.qr-frame { border-radius: 14px; background: #fff; padding: 10px; box-shadow: 0 10px 30px -12px rgba(0,0,0,0.6); }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 21px; }
+  .row-actions { width: 100%; justify-content: flex-start; margin-top: 8px; }
+}

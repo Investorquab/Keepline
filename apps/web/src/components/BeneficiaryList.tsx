@@ -45,7 +45,7 @@ export function BeneficiaryList({
         <div className="feed">
           {beneficiaries.map((b) => (
             <div className="feed-item" key={b.id} style={{ opacity: b.paused ? 0.55 : 1 }}>
-              <div className="feed-ic">{ICON[b.category] ?? "•"}</div>
+              <div className={`avatar ${b.category}`}>{ICON[b.category] ?? "•"}</div>
               <div className="feed-body">
                 <div className="feed-top">
                   <span className="feed-title">{b.label}</span>
@@ -57,23 +57,25 @@ export function BeneficiaryList({
                 <div className="feed-meta">
                   <span className="tag-chip">next: {nextLabel(b.nextRunIso)}</span>
                   {b.weeklyCapUsd != null && <span className="tag-chip">cap ${b.weeklyCapUsd}/{b.schedule.replace("ly", "")}</span>}
-                  <button
-                    className="btn btn-outline"
-                    style={{ marginLeft: "auto", padding: "5px 12px", fontSize: 13 }}
-                    onClick={() => onSponsor(b.id)}
-                    title="Share a link so others can fund this person's top-ups"
-                  >
-                    💚 Sponsor
-                  </button>
-                  <button
-                    className="btn btn-primary"
-                    style={{ padding: "5px 12px", fontSize: 13 }}
-                    onClick={() => onTopup(b.id)}
-                    disabled={!canAct || busyId === b.id || b.paused}
-                    title={canAct ? undefined : "Connect the agent to top up live"}
-                  >
-                    {busyId === b.id ? <span className="spinner" /> : "Top up now"}
-                  </button>
+                  <div className="row-actions">
+                    <button
+                      className="btn btn-sponsor"
+                      style={{ padding: "5px 12px", fontSize: 13 }}
+                      onClick={() => onSponsor(b.id)}
+                      title="Share a link so others can fund this person's top-ups"
+                    >
+                      💚 Sponsor
+                    </button>
+                    <button
+                      className="btn btn-primary"
+                      style={{ padding: "5px 12px", fontSize: 13 }}
+                      onClick={() => onTopup(b.id)}
+                      disabled={!canAct || busyId === b.id || b.paused}
+                      title={canAct ? undefined : "Connect the agent to top up live"}
+                    >
+                      {busyId === b.id ? <span className="spinner" /> : "Top up now"}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

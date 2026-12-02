@@ -22,7 +22,7 @@ Built for **Agents Open for Business** (Celo × Loops House), **Track 4 — Alta
 | Identity | ERC-8004 carried on the agent wallet |
 | Attribution | ERC-8021 tag `celo_f5886810da35` on every tx Keepline broadcasts |
 | Cost | ~7¢–$1 per top-up (₦100 MTN airtime = $0.0743, verified live) |
-| Tests | 23 unit + security regression tests pass; 1 opt-in live quote. See [audit.md](audit.md) |
+| Tests | 27 unit + security regression tests pass; 1 opt-in live quote. See [audit.md](audit.md) |
 | Price verified | `POST agents.abapays.com/api/pay/x402` → 402, USDC on Celo, 2026-12-02 |
 
 ## Contents

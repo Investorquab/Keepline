@@ -2,6 +2,7 @@ import "../src/core/env.js";
 import { createServer } from "node:http";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { pathToFileURL } from "node:url";
 import { buildState } from "../src/core/state.js";
 import { corsFor, authorizeAction } from "../src/core/api-guard.js";
 
@@ -19,36 +20,46 @@ import { corsFor, authorizeAction } from "../src/core/api-guard.js";
 const run = promisify(execFile);
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = "127.0.0.1";
-const TOKEN = process.env.KEEPLINE_API_TOKEN ?? "";
 
 async function cli(args: string[]) {
   const { stdout } = await run("npx", ["tsx", ...args], { timeout: 180_000, env: process.env });
   return stdout;
 }
 
-createServer(async (req, res) => {
-  const cors = corsFor(req.headers.origin);
-  const send = (code: number, body: unknown) =>
-    res.writeHead(code, { "Content-Type": "application/json", ...cors }).end(JSON.stringify(body));
-  if (req.method === "OPTIONS") return res.writeHead(204, cors).end();
+/** Build the agent-API server (does not listen). The token is read per-request so tests can set it. */
+export function buildServer() {
+  return createServer(async (req, res) => {
+    const token = process.env.KEEPLINE_API_TOKEN ?? "";
+    const cors = corsFor(req.headers.origin);
+    const send = (code: number, body: unknown) =>
+      res.writeHead(code, { "Content-Type": "application/json", ...cors }).end(JSON.stringify(body));
+    if (req.method === "OPTIONS") return res.writeHead(204, cors).end();
 
-  try {
-    const url = new URL(req.url ?? "/", `http://${HOST}:${PORT}`);
-    if (req.method === "GET" && url.pathname === "/state") return send(200, buildState());
+    try {
+      const url = new URL(req.url ?? "/", `http://${HOST}:${PORT}`);
+      if (req.method === "GET" && url.pathname === "/state") return send(200, buildState());
 
-    if (req.method === "POST") {
-      // Money actions require the shared token (secure by default: no token set ⇒ refuse).
-      const auth = authorizeAction(TOKEN, req.headers["x-keepline-token"] as string | undefined);
-      if (!auth.ok) return send(auth.code, { ok: false, error: auth.error });
+      if (req.method === "POST") {
+        // Money actions require the shared token (secure by default: no token set ⇒ refuse).
+        const auth = authorizeAction(token, req.headers["x-keepline-token"] as string | undefined);
+        if (!auth.ok) return send(auth.code, { ok: false, error: auth.error });
 
-      const topup = url.pathname.match(/^\/topup\/([a-z0-9-]+)$/);
-      if (topup) return send(200, { ok: true, out: await cli(["scripts/topup-now.ts", topup[1]]) });
-      if (url.pathname === "/freeze") return send(200, { ok: true, out: await cli(["scripts/revoke-leash.ts"]) });
+        const topup = url.pathname.match(/^\/topup\/([a-z0-9-]+)$/);
+        if (topup) return send(200, { ok: true, out: await cli(["scripts/topup-now.ts", topup[1]]) });
+        if (url.pathname === "/freeze") return send(200, { ok: true, out: await cli(["scripts/revoke-leash.ts"]) });
+      }
+      send(404, { ok: false, error: "not found" });
+    } catch (e: any) {
+      send(500, { ok: false, error: String(e.stderr ?? e.message).slice(0, 800) });
     }
-    send(404, { ok: false, error: "not found" });
-  } catch (e: any) {
-    send(500, { ok: false, error: String(e.stderr ?? e.message).slice(0, 800) });
-  }
-}).listen(PORT, HOST, () =>
-  console.log(`Keepline agent API on http://${HOST}:${PORT}  (token ${TOKEN ? "required" : "NOT SET — POST disabled"})`),
-);
+  });
+}
+
+// Run directly (npm run serve), but not when imported by a test.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  buildServer().listen(PORT, HOST, () =>
+    console.log(
+      `Keepline agent API on http://${HOST}:${PORT}  (token ${process.env.KEEPLINE_API_TOKEN ? "required" : "NOT SET — POST disabled"})`,
+    ),
+  );
+}
