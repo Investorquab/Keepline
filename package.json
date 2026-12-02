@@ -17,7 +17,9 @@
     "topup": "tsx scripts/topup-now.ts",
     "run:scheduler": "tsx scripts/run-scheduler.ts",
     "export:state": "tsx scripts/export-state.ts",
-    "serve": "tsx scripts/serve.ts"
+    "serve": "tsx scripts/serve.ts",
+    "bot": "tsx scripts/telegram-bot.ts",
+    "doctor": "tsx scripts/doctor.ts"
   },
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",

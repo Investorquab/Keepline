@@ -2,6 +2,7 @@ import "../src/core/env.js";
 import { revokeLeash } from "../src/core/altana.js";
 import { ownerKey, loadSession } from "../src/core/leash-store.js";
 import { recordReceipt, explorerTx } from "../src/core/receipts.js";
+import { notifyOwner } from "../src/core/notify.js";
 
 /**
  * "Freeze everyone": revoke the session on every chain in one tx. The agent can
@@ -20,4 +21,6 @@ recordReceipt({
   explorer: txHash ? explorerTx(txHash) : undefined,
   tagged: true,
 });
-console.log("Frozen. Session revoked.", txHash ? explorerTx(txHash) : "(no tx hash returned)");
+const link = txHash ? explorerTx(txHash) : "(no tx hash returned)";
+console.log("Frozen. Session revoked.", link);
+await notifyOwner(`🧊 *Frozen.* The agent can no longer top up anyone.\n${link}`);

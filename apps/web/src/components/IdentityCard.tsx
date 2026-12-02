@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import type { DashboardState } from "../data/types";
 import { explorerAddr } from "../data/config";
-import { readRegistered } from "../lib/chain";
-import { shortAddr } from "../lib/format";
+import { readRegistered, readBalances, type BalanceInfo } from "../lib/chain";
+import { shortAddr, usd } from "../lib/format";
 
-/** Agent identity: the Altana wallet + its ERC-8004 registration (re-read live on Celo). */
+/** Agent identity: the Altana wallet + its ERC-8004 registration + live balance/runway. */
 export function IdentityCard({ state }: { state: DashboardState }) {
   const [registered, setRegistered] = useState<boolean | null>(null);
+  const [bal, setBal] = useState<BalanceInfo | null>(null);
   const wallet = state.agentWallet;
+  const avgTopup = Number(state.runway?.avgTopupUsd ?? 0.5) || 0.5;
 
   useEffect(() => {
     let alive = true;
     readRegistered(wallet).then((r) => alive && setRegistered(r));
+    readBalances(wallet).then((r) => alive && setBal(r));
     return () => {
       alive = false;
     };
@@ -56,6 +59,14 @@ export function IdentityCard({ state }: { state: DashboardState }) {
           )}
         </span>
       </div>
+      {bal && (
+        <div className="kv">
+          <span className="k">balance · runway</span>
+          <span className="v">
+            ${usd(bal.balanceUsd)} · ~{Math.floor(bal.balanceUsd / avgTopup)} top-ups
+          </span>
+        </div>
+      )}
       {state.erc8004.agentId != null && (
         <div className="kv">
           <span className="k">ERC-8004 agentId</span>

@@ -6,6 +6,7 @@ import { loadSession } from "../src/core/leash-store.js";
 import { canPay } from "../src/core/decision.js";
 import { currentLeash } from "../src/core/leash-params.js";
 import { recordReceipt, explorerTx } from "../src/core/receipts.js";
+import { notifyOwner } from "../src/core/notify.js";
 
 /**
  * Top up one beneficiary now, from the leashed session. The money gate
@@ -60,8 +61,12 @@ recordReceipt({
 
 if (ok) {
   updateBeneficiary(b.id, { nextRunIso: nextRun(b.schedule, new Date()).toISOString() });
-  console.log(`✓ Topped up ${b.label}.`, txHash ? explorerTx(txHash) : "(status " + (body.status ?? res.status) + ")");
+  const link = txHash ? explorerTx(txHash) : "(status " + (body.status ?? res.status) + ")";
+  console.log(`✓ Topped up ${b.label}.`, link);
+  await notifyOwner(`✓ Topped up *${b.label}* — ₦${q.naira} ${b.service} · $${q.usd.toFixed(2)}\n${link}`);
 } else {
-  console.error(`✗ Failed: HTTP ${res.status} ${body.message ?? body.error ?? ""}`);
+  const msg = `✗ Failed: HTTP ${res.status} ${body.message ?? body.error ?? ""}`;
+  console.error(msg);
+  await notifyOwner(`✗ Top-up failed for *${b.label}*: ${body.message ?? body.error ?? res.status}`);
   process.exit(3);
 }

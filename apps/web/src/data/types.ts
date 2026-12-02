@@ -41,6 +41,7 @@ export interface DashboardState {
     status: "active" | "revoked" | "ungranted";
     allowlist: AllowlistEntry[];
   };
+  runway?: { avgTopupUsd: string };
   beneficiaries: BeneficiaryView[];
   feed: FeedItem[];
 }

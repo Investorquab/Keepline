@@ -18,6 +18,13 @@ export const CONTRACTS = {
   abapayPayTo: "0x5df8aE2B963165b735B18Ca86B1ea448d2AA032C",
 } as const;
 
+/** Celo-mainnet stablecoins Keepline pays in (all 6 decimals). */
+export const TOKENS: Record<string, `0x${string}`> = {
+  USDC: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+  USDT: "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+  USAT: "0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771",
+};
+
 export const BRAND = {
   green: "#0c4433",
   greenDeep: "#06231a",

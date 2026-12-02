@@ -1,6 +1,6 @@
-import { createPublicClient, http, parseAbi } from "viem";
+import { createPublicClient, http, parseAbi, erc20Abi, formatUnits } from "viem";
 import { celo } from "viem/chains";
-import { CHAIN, CONTRACTS } from "../data/config";
+import { CHAIN, CONTRACTS, TOKENS } from "../data/config";
 
 /**
  * Read-only chain access for the dashboard. Every call is a plain eth_call
@@ -25,6 +25,35 @@ export async function readRegistered(wallet?: string): Promise<boolean | null> {
       args: [wallet as `0x${string}`],
     });
     return n > 0n;
+  } catch {
+    return null;
+  }
+}
+
+export interface BalanceInfo {
+  balanceUsd: number;
+  byToken: Record<string, number>;
+}
+
+/** Read the agent wallet's USDC/USDT/USAT balances in-browser (read-only). */
+export async function readBalances(wallet?: string): Promise<BalanceInfo | null> {
+  if (!wallet || !/^0x[a-fA-F0-9]{40}$/.test(wallet)) return null;
+  try {
+    const client = publicClient();
+    const byToken: Record<string, number> = {};
+    let total = 0;
+    for (const [sym, addr] of Object.entries(TOKENS)) {
+      const raw = (await client.readContract({
+        address: addr,
+        abi: erc20Abi,
+        functionName: "balanceOf",
+        args: [wallet as `0x${string}`],
+      })) as bigint;
+      const v = Number(formatUnits(raw, 6));
+      byToken[sym] = v;
+      total += v;
+    }
+    return { balanceUsd: total, byToken };
   } catch {
     return null;
   }
