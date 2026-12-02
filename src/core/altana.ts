@@ -2,13 +2,14 @@ import {
   createClient,
   CELO,
   signerFromPrivateKey,
-  createPrivateKeySigner,
+  approveSignatureChecker,
   fetchWithX402,
   accountHasKey,
   type Session,
   type Wallet,
 } from "@altananetwork/sdk";
 import { createPublicClient, http } from "viem";
+import { generatePrivateKey } from "viem/accounts";
 import { loadConfig, token, abapayX402Url } from "./config.js";
 
 /**
@@ -47,17 +48,26 @@ export interface GrantLeashInput {
   ttlSec: number;
 }
 
-/** Create (or reuse) the agent wallet and grant it a scoped session. Admin-only. */
-export async function grantLeash(input: GrantLeashInput): Promise<{ wallet: Wallet; session: Session }> {
+/**
+ * Create (or reuse) the agent wallet and grant it a scoped session. Admin-only.
+ * Generates the session key here and returns it so the agent process can
+ * persist and rebuild the session (see leash-store). Also approves the spend-cap
+ * token as the x402 signature checker, which AbaPay's EIP-3009 "exact" rail
+ * needs from a smart-account session key.
+ */
+export async function grantLeash(
+  input: GrantLeashInput,
+): Promise<{ wallet: Wallet; session: Session; sessionKey: `0x${string}` }> {
   const client = leashClient();
   const signer = signerFromPrivateKey(input.adminPrivateKey);
   const wallet = input.wallet ?? (await client.createWallet({ signer }));
   const cap = token(input.capToken);
+  const sessionKey = generatePrivateKey();
   const { toBaseUnits } = await import("./amounts.js");
   const session = await client.grantSession({
     wallet,
     signer,
-    sessionSigner: createPrivateKeySigner(),
+    sessionSigner: signerFromPrivateKey(sessionKey),
     permissions: {
       calls: input.allowlist.map((to) => ({ to })),
       spend: [
@@ -70,7 +80,11 @@ export async function grantLeash(input: GrantLeashInput): Promise<{ wallet: Wall
     },
     expiry: Math.floor(Date.now() / 1000) + input.ttlSec,
   } as Parameters<typeof client.grantSession>[0]);
-  return { wallet, session };
+
+  // Authorize the stablecoin as the EIP-3009 signature checker for this session.
+  await approveSignatureChecker(wallet, signer, { session, checker: cap.address }, { network: CELO });
+
+  return { wallet, session, sessionKey };
 }
 
 /**
