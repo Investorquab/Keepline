@@ -31,11 +31,14 @@ export async function readRegistered(wallet?: string): Promise<boolean | null> {
 }
 
 export interface BalanceInfo {
+  /** Total of the stablecoins — what actually pays bills over x402. */
   balanceUsd: number;
   byToken: Record<string, number>;
+  /** Native CELO balance (gas), for display. */
+  celo: number;
 }
 
-/** Read the agent wallet's USDC/USDT/USAT balances in-browser (read-only). */
+/** Read the wallet's stablecoin (USDC/USDT/USAT) and native CELO balances. Read-only. */
 export async function readBalances(wallet?: string): Promise<BalanceInfo | null> {
   if (!wallet || !/^0x[a-fA-F0-9]{40}$/.test(wallet)) return null;
   try {
@@ -53,7 +56,14 @@ export async function readBalances(wallet?: string): Promise<BalanceInfo | null>
       byToken[sym] = v;
       total += v;
     }
-    return { balanceUsd: total, byToken };
+    let celo = 0;
+    try {
+      const native = await client.getBalance({ address: wallet as `0x${string}` });
+      celo = Number(formatUnits(native, 18));
+    } catch {
+      /* ignore native read failure */
+    }
+    return { balanceUsd: total, byToken, celo };
   } catch {
     return null;
   }

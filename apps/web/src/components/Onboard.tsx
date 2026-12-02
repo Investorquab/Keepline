@@ -60,14 +60,16 @@ export function Onboard({ onReady }: { onReady: () => void }) {
           <button className="btn btn-primary btn-lg" style={{ width: "100%", marginTop: 16 }} onClick={doCreate} disabled={!!busy}>
             {busy === "create" ? <span className="spinner" /> : "🔐 Create my Keepline wallet"}
           </button>
-          {hasSaved && (
-            <button className="btn btn-outline" style={{ width: "100%", marginTop: 10 }} onClick={doUnlock} disabled={!!busy}>
-              {busy === "unlock" ? <span className="spinner" /> : "Unlock my wallet on this device"}
-            </button>
-          )}
+          <button className="btn btn-outline" style={{ width: "100%", marginTop: 10 }} onClick={doUnlock} disabled={!!busy}>
+            {busy === "unlock" ? <span className="spinner" /> : hasSaved ? "Unlock my wallet" : "I already have one — unlock it"}
+          </button>
           <p className="onboard-fine">
             Uses a passkey (Face ID / fingerprint / device PIN). No seed phrase to lose. Needs a secure (https)
-            page and a device that supports passkeys.
+            page and a passkey-capable device.
+            <br />
+            <strong>Another device?</strong> If your passkey is synced (iCloud Keychain / Google Password Manager),
+            open this page there and tap <em>unlock</em> — it finds the same wallet. A device-only passkey stays on
+            the device that made it.
           </p>
         </div>
       </div>

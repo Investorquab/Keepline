@@ -54,8 +54,11 @@ export function WalletHome({ onReset }: { onReset: () => void }) {
             <div className="kv"><span className="k">address</span>
               <span className="v"><a href={explorerAddr(address)} target="_blank" rel="noreferrer">{shortAddr(address, 10, 8)} ↗</a></span>
             </div>
-            <div className="kv"><span className="k">balance</span>
+            <div className="kv"><span className="k">USDC (pays bills)</span>
               <span className="v">{loading ? "…" : `$${usd(bal?.balanceUsd ?? 0)}`}</span>
+            </div>
+            <div className="kv"><span className="k">CELO (gas)</span>
+              <span className="v">{loading ? "…" : (bal?.celo ?? 0).toFixed(3)}</span>
             </div>
             <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
               <button className="btn btn-outline" style={{ flex: 1 }} onClick={copy}>{copied ? "✓ copied" : "Copy address"}</button>
@@ -68,13 +71,16 @@ export function WalletHome({ onReset }: { onReset: () => void }) {
           <div className="card">
             <div className="card-head"><span className="card-title">① Fund your wallet</span></div>
             <p style={{ color: "var(--mint)", fontSize: 13.5, margin: "0 0 12px", lineHeight: 1.5 }}>
-              Send a little <strong>USDC on Celo</strong> (even $1–2 is enough — top-ups cost cents) from MiniPay,
-              Valora, or any wallet. Scan or copy the address.
+              Send <strong>USDC on Celo</strong> — that's what pays your bills (even $1–2 is plenty; top-ups cost
+              cents). From MiniPay, Valora, or any wallet. Scan or copy the address. A little CELO for gas is fine
+              too, but <strong>USDC is what gets spent</strong>.
             </p>
             {qr && <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><img className="qr-frame" src={qr} width={180} height={180} alt="Fund address QR" /></div>}
             {funded
-              ? <div className="gate ok">✓ Funded — ${usd(bal!.balanceUsd)}. You're ready to set up payments.</div>
-              : <div className="hint" style={{ marginTop: 0 }}>Waiting for funds… refresh after sending.</div>}
+              ? <div className="gate ok">✓ Funded — ${usd(bal!.balanceUsd)} USDC. You're ready to set up payments.</div>
+              : bal && bal.celo > 0
+                ? <div className="hint" style={{ marginTop: 0 }}>You have {bal.celo.toFixed(3)} CELO (gas) but no USDC yet — send USDC to pay bills, then refresh.</div>
+                : <div className="hint" style={{ marginTop: 0 }}>Waiting for funds… refresh after sending.</div>}
           </div>
         </div>
       </div>
