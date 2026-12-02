@@ -1,0 +1,33 @@
+{
+  "name": "keepline",
+  "version": "1.0.0",
+  "description": "Keepline keeps the people you support topped up automatically, from an agent you can freeze in one tap. Scheduled airtime/data/electricity/cable top-ups via AbaPay (x402 on Celo mainnet), paid from a revocable Altana session-key wallet.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "quote": "tsx scripts/quote.ts",
+    "wallet:create": "tsx scripts/create-wallet.ts",
+    "register:8004": "tsx scripts/register-8004.ts",
+    "grant:leash": "tsx scripts/grant-leash.ts",
+    "revoke:leash": "tsx scripts/revoke-leash.ts",
+    "beneficiary": "tsx scripts/beneficiary.ts",
+    "topup": "tsx scripts/topup-now.ts",
+    "run:scheduler": "tsx scripts/run-scheduler.ts",
+    "doctor": "tsx scripts/doctor.ts"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "@celo/attribution-tags": "^0.7.0",
+    "abapay-sdk": "^0.5.1",
+    "viem": "^2.47.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

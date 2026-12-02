@@ -1,0 +1,15 @@
+private/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.self/
+dist/
+.DS_Store
+session.json
+beneficiaries.json
+receipts.json
+wallet.json
+self-agent.json
+self-agent-key.json
